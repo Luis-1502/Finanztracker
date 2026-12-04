@@ -18,10 +18,6 @@
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            slate950: '#020617',
-            slate900: '#0f172a',
-          },
         },
       },
     };
@@ -56,8 +52,8 @@
     }
 
     .highlight-savings {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(99, 102, 241, 0.12) 50%, rgba(6, 182, 212, 0.12) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(99, 102, 241, 0.12) 55%, rgba(245, 158, 11, 0.08) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.28);
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -79,7 +75,7 @@
   <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
     <div class="absolute -top-40 -left-40 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
     <div class="absolute top-1/4 -right-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
   </div>
 
   <div class="flex min-h-screen">
@@ -89,7 +85,7 @@
     ========================================================== -->
     <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 glass-nav border-r z-30">
       <div class="flex items-center gap-3 px-6 py-5 border-b border-slate-800/80">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-indigo-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-slate-950">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-400 to-indigo-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-slate-950">
           <i data-lucide="wallet" class="w-5 h-5 stroke-[2.4]"></i>
         </div>
         <div>
@@ -106,7 +102,7 @@
           <i data-lucide="arrow-left-right" class="w-4 h-4"></i> Transaktionen
         </button>
         <button data-view="import" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
-          <i data-lucide="upload-cloud" class="w-4 h-4"></i> Import (VB / PayPal)
+          <i data-lucide="upload-cloud" class="w-4 h-4"></i> Import (VB / PP / TR)
         </button>
         <button data-view="portfolio" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
           <i data-lucide="trending-up" class="w-4 h-4"></i> Portfolio (TR)
@@ -120,8 +116,11 @@
       </nav>
 
       <div class="p-4 border-t border-slate-800/80 space-y-2">
-        <button onclick="openAddTxModal()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all">
+        <button onclick="openAddTxModal()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all">
           <i data-lucide="plus" class="w-4 h-4 stroke-[2.6]"></i> Neue Buchung
+        </button>
+        <button onclick="openBackupModal()" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white text-xs font-semibold transition-all">
+          <i data-lucide="hard-drive-download" class="w-3.5 h-3.5 text-amber-400"></i> Backup &amp; Sync
         </button>
       </div>
     </aside>
@@ -134,14 +133,16 @@
       <!-- Mobile Top Header -->
       <header class="lg:hidden sticky top-0 z-20 glass-nav border-b px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 via-cyan-400 to-indigo-500 flex items-center justify-center text-slate-950 shadow-md">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 via-teal-400 to-indigo-500 flex items-center justify-center text-slate-950 shadow-md">
             <i data-lucide="wallet" class="w-4 h-4 stroke-[2.4]"></i>
           </div>
           <span class="font-extrabold text-base tracking-tight text-white">FinanzFlow <span class="text-emerald-400">Pro</span></span>
         </div>
-        <button onclick="openAddTxModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-semibold border border-emerald-500/30">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Buchung
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="openBackupModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-amber-300 text-xs font-semibold" title="Backup & Sync">
+            <i data-lucide="hard-drive-download" class="w-3.5 h-3.5"></i> Backup
+          </button>
+        </div>
       </header>
 
       <main class="flex-1 p-4 md:p-7 pb-safe lg:pb-10 max-w-7xl w-full mx-auto">
@@ -153,7 +154,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Dashboard</h2>
-              <p class="text-sm text-slate-400 mt-0.5">Monatsübersicht, Budgets &amp; transparente Sparquote</p>
+              <p class="text-sm text-slate-400 mt-0.5">Monatsübersicht, Budget-Ampel &amp; transparente Sparquote</p>
             </div>
             <div class="flex items-center gap-2.5">
               <select id="dash-month-filter" onchange="onDashMonthChange()" class="w-full sm:w-52 bg-slate-900 border border-slate-700/80 text-white text-sm font-medium rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 cursor-pointer">
@@ -200,17 +201,17 @@
 
             <div class="glass-card rounded-2xl p-5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Gesamt gespart / Überschuss</span>
-                <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Netto-Saldo</span>
+                <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
                   <i data-lucide="piggy-bank" class="w-4 h-4"></i>
                 </span>
               </div>
-              <div id="kpi-net" class="text-2xl md:text-3xl font-extrabold text-cyan-400 mt-3">0,00 €</div>
+              <div id="kpi-net" class="text-2xl md:text-3xl font-extrabold text-indigo-300 mt-3">0,00 €</div>
               <p class="text-xs text-slate-400 mt-1">Einnahmen minus Ausgaben</p>
             </div>
           </div>
 
-          <!-- Transparente Sparquoten-Karte (Highlight-Box) -->
+          <!-- Transparente Sparquoten-Box -->
           <div class="highlight-savings rounded-3xl p-5 md:p-6 shadow-xl">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-700/50">
               <div>
@@ -225,7 +226,7 @@
                 </div>
               </div>
               <div class="bg-slate-950/60 border border-slate-700/60 rounded-2xl px-4 py-3 text-xs">
-                <div class="text-slate-400 font-medium mb-1">Rechenweg: <code class="text-cyan-300">(Einnahmen − Ausgaben) / Einnahmen</code></div>
+                <div class="text-slate-400 font-medium mb-1">Formel: <code class="text-emerald-300">(Einnahmen − Ausgaben) / Einnahmen</code></div>
                 <div id="sq-formula-values" class="font-mono text-slate-200 font-semibold">(0,00 € − 0,00 €) / 0,00 €</div>
               </div>
             </div>
@@ -233,12 +234,12 @@
             <!-- Visual Stacked Progress Bar -->
             <div class="mt-5">
               <div class="flex justify-between text-xs text-slate-300 mb-2">
-                <span>Aufteilung deiner Einnahmen</span>
-                <span id="sq-bar-legend" class="text-slate-400">Investiert + Freier Cash-Überschuss</span>
+                <span>Aufteilung deiner Sparquote</span>
+                <span class="text-slate-400">Im Sparplan + Freier Cash-Überschuss</span>
               </div>
               <div class="w-full h-3.5 rounded-full bg-slate-900/90 overflow-hidden flex">
-                <div id="sq-bar-invested" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%" title="Im Sparplan / Investiert"></div>
-                <div id="sq-bar-cash" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%" title="Freier Cash-Überschuss"></div>
+                <div id="sq-bar-invested" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%"></div>
+                <div id="sq-bar-cash" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
 
@@ -247,7 +248,7 @@
               <div class="bg-slate-950/50 border border-slate-800/80 rounded-2xl p-3.5">
                 <div class="flex items-center gap-2 text-xs text-slate-400">
                   <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-                  Davon im Sparplan / Investiert
+                  Im Sparplan / Investiert
                 </div>
                 <div class="flex items-baseline justify-between mt-1.5">
                   <span id="sq-invested-eur" class="text-lg font-bold text-indigo-300">0,00 €</span>
@@ -268,12 +269,12 @@
 
               <div class="bg-slate-950/50 border border-slate-800/80 rounded-2xl p-3.5">
                 <div class="flex items-center gap-2 text-xs text-slate-400">
-                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                   Ausgabenquote
                 </div>
                 <div class="flex items-baseline justify-between mt-1.5">
                   <span id="sq-exp-eur" class="text-lg font-bold text-slate-200">0,00 €</span>
-                  <span id="sq-exp-pct" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300">0,0 %</span>
+                  <span id="sq-exp-pct" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300">0,0 %</span>
                 </div>
               </div>
             </div>
@@ -284,8 +285,8 @@
             <div class="lg:col-span-7 glass-card rounded-2xl p-5 md:p-6">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
-                  <h3 class="text-base font-bold text-white">Budget-Kontrolle nach Kategorie</h3>
-                  <p class="text-xs text-slate-400">Ampel: Grün &lt;85% · Gelb 85–99% · Rot ≥100%</p>
+                  <h3 class="text-base font-bold text-white">Budget-Ampel nach Kategorie</h3>
+                  <p class="text-xs text-slate-400">Grün &lt;85% · Gelb 85–99% · Rot ≥100%</p>
                 </div>
                 <span id="dash-budget-pill" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800/90 text-slate-200 self-start sm:self-auto">
                   Gesamt: 0 € / 0 €
@@ -299,8 +300,8 @@
 
             <div class="lg:col-span-5 glass-card rounded-2xl p-5 md:p-6 flex flex-col">
               <div class="mb-3">
-                <h3 class="text-base font-bold text-white">Ausgaben &amp; Sparen</h3>
-                <p class="text-xs text-slate-400">Verteilung inkl. <span class="text-indigo-400 font-semibold">Sparen</span> als eigenes Segment</p>
+                <h3 class="text-base font-bold text-white">Ausgabenverteilung</h3>
+                <p class="text-xs text-slate-400">Inkl. <span class="text-indigo-400 font-semibold">Sparen</span> als eigenes Segment</p>
               </div>
               <div class="relative flex-1 min-h-[270px]">
                 <canvas id="chart-dash-pie"></canvas>
@@ -308,18 +309,11 @@
             </div>
           </div>
 
-          <!-- Bar Charts -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="glass-card rounded-2xl p-5 md:p-6">
-              <h3 class="text-base font-bold text-white">Monatsbudget vs. Ist-Ausgaben</h3>
-              <p class="text-xs text-slate-400 mb-4">Direkter Vergleich je Kategorie</p>
-              <div class="relative h-72"><canvas id="chart-dash-budget-bar"></canvas></div>
-            </div>
-            <div class="glass-card rounded-2xl p-5 md:p-6">
-              <h3 class="text-base font-bold text-white">Jahresverlauf (Jan–Dez)</h3>
-              <p class="text-xs text-slate-400 mb-4">Einnahmen vs. Ausgaben pro Monat</p>
-              <div class="relative h-72"><canvas id="chart-dash-yearly"></canvas></div>
-            </div>
+          <!-- 12-Month Bar Chart -->
+          <div class="glass-card rounded-2xl p-5 md:p-6">
+            <h3 class="text-base font-bold text-white">12-Monats-Verlauf (Jan–Dez)</h3>
+            <p class="text-xs text-slate-400 mb-4">Einnahmen vs. Ausgaben pro Monat</p>
+            <div class="relative h-72"><canvas id="chart-dash-yearly"></canvas></div>
           </div>
         </section>
 
@@ -330,9 +324,9 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Transaktionen</h2>
-              <p class="text-sm text-slate-400 mt-0.5">Volksbank, PayPal &amp; manuelle Buchungen zentral verwalten</p>
+              <p class="text-sm text-slate-400 mt-0.5">Alle Buchungen durchsuchen, filtern &amp; Kategorien direkt anpassen</p>
             </div>
-            <button onclick="openAddTxModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg transition-all">
+            <button onclick="openAddTxModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-sm shadow-lg transition-all">
               <i data-lucide="plus" class="w-4 h-4"></i> Buchung hinzufügen
             </button>
           </div>
@@ -362,6 +356,7 @@
                 <option value="ALL">Alle Quellen</option>
                 <option value="Volksbank">Volksbank</option>
                 <option value="PayPal">PayPal</option>
+                <option value="Trade Republic">Trade Republic</option>
                 <option value="Manuell">Manuell / Bar</option>
               </select>
             </div>
@@ -398,37 +393,57 @@
         </section>
 
         <!-- =========================================================
-             3. IMPORT VIEW (VOLKSBANK + PAYPAL)
+             3. IMPORT VIEW (VOLKSBANK + PAYPAL + TRADE REPUBLIC)
         ========================================================== -->
         <section id="view-import" class="hidden space-y-6 max-w-4xl mx-auto">
           <div>
             <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">CSV-Import</h2>
-            <p class="text-sm text-slate-400 mt-0.5">Importiere Volksbank- &amp; PayPal-Umsätze mit Vorschau &amp; Duplikat-Schutz</p>
+            <p class="text-sm text-slate-400 mt-0.5">Importiere Umsätze von Volksbank, PayPal &amp; Trade Republic mit Vorschau</p>
           </div>
 
-          <!-- Tabs -->
-          <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 max-w-md">
-            <button id="imp-tab-vb" onclick="setImportMode('volksbank')" class="py-2.5 px-4 rounded-xl text-sm font-bold transition-all bg-blue-500/20 text-blue-300 border border-blue-500/30">
+          <!-- 3 Switchable Tabs -->
+          <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 max-w-xl">
+            <button id="imp-tab-vb" onclick="setImportMode('volksbank')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-blue-500/20 text-blue-300 border border-blue-500/30">
               Volksbank CSV
             </button>
-            <button id="imp-tab-pp" onclick="setImportMode('paypal')" class="py-2.5 px-4 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white">
+            <button id="imp-tab-pp" onclick="setImportMode('paypal')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
               PayPal CSV
+            </button>
+            <button id="imp-tab-tr" onclick="setImportMode('traderepublic')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
+              Trade Republic CSV
             </button>
           </div>
 
-          <!-- PayPal Double-Counting Protection Option -->
-          <div id="pp-protection-box" class="hidden glass-card rounded-2xl p-4 border-cyan-500/30 bg-cyan-500/5 space-y-2.5">
+          <!-- PayPal Double-Counting Protection Box -->
+          <div id="pp-protection-box" class="hidden glass-card rounded-2xl p-4 border-indigo-500/30 bg-indigo-500/5 space-y-2">
             <label class="flex items-start gap-3 cursor-pointer">
-              <input id="pp-ignore-funding" type="checkbox" checked class="mt-1 w-4 h-4 rounded accent-cyan-500" />
+              <input id="pp-ignore-funding" type="checkbox" checked class="mt-1 w-4 h-4 rounded accent-indigo-500" />
               <div class="text-xs sm:text-sm">
-                <div class="font-semibold text-cyan-200">Intelligenter Doppelzählungs-Schutz aktiv</div>
+                <div class="font-semibold text-indigo-200">Automatischer Doppelzählungs-Schutz</div>
                 <p class="text-slate-400 mt-0.5">
-                  Ignoriert automatisch reine Gegenbuchungen wie <em>„Bankgutschrift auf PayPal-Konto“</em>, <em>„Allgemeine Abbuchung“</em> oder <em>„Einzahlung“</em>, damit dein Konto und PayPal nichts doppelt zählen.
+                  Filtert reine Bankeinzüge / Abbuchungen vom Bankkonto (z. B. <em>„Bankgutschrift auf PayPal-Konto“</em>, <em>„Allgemeine Abbuchung“</em>) automatisch heraus.
                 </p>
               </div>
             </label>
-            <div id="pp-vb-notice" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-2.5">
-              <strong>Hinweis:</strong> Du hast bereits Volksbank-Buchungen mit „PayPal“ importiert. Wenn du PayPal-Details separat importierst, achte darauf, pauschale PayPal-Lastschriften der Volksbank ggf. zu löschen oder als Umbuchung zu prüfen.
+          </div>
+
+          <!-- Trade Republic Import Options -->
+          <div id="tr-options-box" class="hidden glass-card rounded-2xl p-4 border-emerald-500/30 bg-emerald-500/5 space-y-3">
+            <div class="text-xs sm:text-sm font-semibold text-emerald-300 flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-4 h-4"></i> Trade Republic Portfolio- &amp; Buchungs-Optionen
+            </div>
+            <p class="text-xs text-slate-400">
+              Käufe, Sparpläne und Verkäufe werden automatisch pro Wertpapier/ISIN aggregiert und direkt im <strong>Portfolio</strong>-Reiter aktualisiert. Optional kannst du Erträge oder Sparpläne zusätzlich in deine Transaktionen übernehmen:
+            </p>
+            <div class="space-y-2 pt-1">
+              <label class="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                <input id="tr-opt-income" type="checkbox" class="w-4 h-4 rounded accent-emerald-500" />
+                <span>Dividenden &amp; Zinsen zusätzlich als <strong>Sonstige Einnahmen</strong> in Transaktionen übernehmen</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+                <input id="tr-opt-savings" type="checkbox" class="w-4 h-4 rounded accent-emerald-500" />
+                <span>Sparpläne zusätzlich als <strong>Sparen</strong> in Transaktionen übernehmen <span class="text-slate-400">(nur aktivieren, wenn nicht schon über Volksbank erfasst)</span></span>
+              </label>
             </div>
           </div>
 
@@ -440,14 +455,14 @@
             </div>
             <h3 id="dropzone-title" class="text-base md:text-lg font-bold text-white">Volksbank CSV-Datei hier ablegen</h3>
             <p id="dropzone-desc" class="text-xs sm:text-sm text-slate-400 mt-1 max-w-md mx-auto">
-              Unterstützt das 19-Spalten VR-Banking CSV-Format (Semikolon-getrennt).
+              Erkennt Buchungstag/Datum, Empfänger, Verwendungszweck &amp; Betrag automatisch mit Duplikat-Schutz.
             </p>
-            <button type="button" onclick="document.getElementById('csv-file-input').click(); event.stopPropagation();" class="mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-sm shadow-lg">
-              Datei auswählen
+            <button type="button" onclick="document.getElementById('csv-file-input').click(); event.stopPropagation();" class="mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-sm shadow-lg">
+              CSV-Datei auswählen
             </button>
           </div>
 
-          <!-- Preview Box before Final Import -->
+          <!-- Standard Preview Box (Volksbank / PayPal) -->
           <div id="import-preview-box" class="hidden glass-card rounded-2xl p-5 space-y-4 border-emerald-500/30">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -473,6 +488,35 @@
               </table>
             </div>
           </div>
+
+          <!-- Trade Republic Preview Box -->
+          <div id="tr-preview-box" class="hidden glass-card rounded-2xl p-5 space-y-4 border-emerald-500/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-white text-base">Trade Republic Import-Vorschau</h4>
+                <p id="tr-preview-stats" class="text-xs text-slate-300 mt-0.5"></p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="cancelImportPreview()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Abbrechen</button>
+                <button onclick="confirmTRImport()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-lg">Ins Portfolio übernehmen</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-900 text-slate-400 sticky top-0">
+                  <tr>
+                    <th class="py-2 px-3">Status</th>
+                    <th class="py-2 px-3">Wertpapier / ISIN</th>
+                    <th class="py-2 px-3 text-right">Anteile (Δ)</th>
+                    <th class="py-2 px-3 text-right">Ø Kaufkurs</th>
+                    <th class="py-2 px-3 text-right">Investiert</th>
+                  </tr>
+                </thead>
+                <tbody id="tr-preview-tbody" class="divide-y divide-slate-800/70"></tbody>
+              </table>
+            </div>
+            <div id="tr-preview-tx-note" class="hidden text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3"></div>
+          </div>
         </section>
 
         <!-- =========================================================
@@ -482,9 +526,9 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Portfolio <span class="text-slate-400 font-semibold text-xl">Trade Republic</span></h2>
-              <p class="text-sm text-slate-400 mt-0.5">ETFs, Aktien, Krypto &amp; Zinskonto – live synchronisiert mit deinem Networth</p>
+              <p class="text-sm text-slate-400 mt-0.5">ETFs, Aktien, Krypto &amp; Zinskonto – live mit Networth synchronisiert</p>
             </div>
-            <button onclick="openPositionModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg transition-all">
+            <button onclick="openPositionModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-sm shadow-lg transition-all">
               <i data-lucide="plus" class="w-4 h-4"></i> Position hinzufügen
             </button>
           </div>
@@ -492,24 +536,24 @@
           <!-- 4 Portfolio KPIs -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="glass-card rounded-2xl p-5">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Gesamtwert Portfolio</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Gesamtwert</span>
               <div id="pf-total-value" class="text-2xl font-extrabold text-white mt-2">0,00 €</div>
               <p class="text-[11px] text-slate-400 mt-1">Aktueller Marktwert</p>
             </div>
             <div class="glass-card rounded-2xl p-5">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Einstandswert</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kaufwert</span>
               <div id="pf-total-cost" class="text-2xl font-extrabold text-slate-200 mt-2">0,00 €</div>
               <p class="text-[11px] text-slate-400 mt-1">Investiertes Kapital</p>
             </div>
             <div class="glass-card rounded-2xl p-5">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Gesamtrendite</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Gewinn / Verlust</span>
               <div id="pf-total-return" class="text-2xl font-extrabold text-emerald-400 mt-2">+0,00 €</div>
               <p id="pf-total-return-pct" class="text-xs font-semibold text-emerald-400 mt-1">+0,00 %</p>
             </div>
             <div class="glass-card rounded-2xl p-5">
               <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sparplan / Monat</span>
               <div id="pf-total-sparplan" class="text-2xl font-extrabold text-indigo-300 mt-2">0,00 €</div>
-              <p class="text-[11px] text-slate-400 mt-1">Aktive monatliche Sparpläne</p>
+              <p class="text-[11px] text-slate-400 mt-1">Aktive Sparpläne</p>
             </div>
           </div>
 
@@ -542,10 +586,10 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Gesamt-Networth</h2>
-              <p class="text-sm text-slate-400 mt-0.5">Alle Konten, Depots &amp; Vermögenswerte an einem Ort</p>
+              <p class="text-sm text-slate-400 mt-0.5">Trade Republic Portfolio + alle Konten auf einen Blick</p>
             </div>
             <button onclick="saveNetworthSnapshot()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all">
-              <i data-lucide="camera" class="w-4 h-4"></i> Aktuellen Stand als Monats-Snapshot speichern
+              <i data-lucide="camera" class="w-4 h-4"></i> Snapshot speichern
             </button>
           </div>
 
@@ -553,23 +597,23 @@
           <div class="glass-card rounded-3xl p-6 md:p-7 border-indigo-500/25 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-indigo-950/40">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Gesamtvermögen (Networth)</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Gesamtvermögen</span>
                 <div id="nw-hero-total" class="text-4xl md:text-5xl font-extrabold text-white mt-2">0,00 €</div>
                 <div id="nw-hero-delta" class="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-semibold">
                   +0,00 € (+0,0 %) seit letztem Snapshot
                 </div>
               </div>
-              <div class="grid grid-cols-3 gap-3 sm:gap-4 w-full md:w-auto">
+              <div class="grid grid-cols-3 gap-3 w-full md:w-auto">
                 <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-3.5">
                   <div class="text-[11px] text-slate-400">Liquide Mittel</div>
-                  <div id="nw-cash-total" class="text-base sm:text-lg font-bold text-cyan-400 mt-1">0,00 €</div>
+                  <div id="nw-cash-total" class="text-base sm:text-lg font-bold text-amber-300 mt-1">0,00 €</div>
                 </div>
                 <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-3.5">
                   <div class="text-[11px] text-slate-400">Investiert</div>
                   <div id="nw-invested-total" class="text-base sm:text-lg font-bold text-emerald-400 mt-1">0,00 €</div>
                 </div>
                 <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-3.5">
-                  <div class="text-[11px] text-slate-400">Verbindlichkeiten</div>
+                  <div class="text-[11px] text-slate-400">Schulden</div>
                   <div id="nw-debt-total" class="text-base sm:text-lg font-bold text-rose-400 mt-1">0,00 €</div>
                 </div>
               </div>
@@ -581,7 +625,7 @@
             <div class="lg:col-span-7 glass-card rounded-2xl p-5 md:p-6 space-y-4">
               <div class="flex items-center justify-between">
                 <h3 class="text-base font-bold text-white">Konten &amp; Vermögenswerte</h3>
-                <button onclick="openAddAccountModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 transition-colors">
+                <button onclick="openAddAccountModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 transition-colors">
                   + Konto hinzufügen
                 </button>
               </div>
@@ -611,21 +655,12 @@
         <section id="view-rules" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Regeln, Budgets &amp; Backup</h2>
-              <p class="text-sm text-slate-400 mt-0.5">Monatslimits, automatische Kategorisierung &amp; Datensicherung</p>
+              <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Regeln &amp; Budgets</h2>
+              <p class="text-sm text-slate-400 mt-0.5">Monatslimits &amp; automatische Kategorisierung für alle Importe</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i> JSON-Backup
-              </button>
-              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer">
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Wiederherstellen
-                <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
-              </label>
-              <button onclick="confirmResetDemo()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Beispieldaten zurücksetzen
-              </button>
-            </div>
+            <button onclick="openBackupModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 text-xs font-bold self-start sm:self-auto">
+              <i data-lucide="hard-drive-download" class="w-4 h-4"></i> Backup &amp; Sync öffnen
+            </button>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -640,9 +675,14 @@
 
             <!-- Rules -->
             <div class="lg:col-span-7 glass-card rounded-2xl p-5 md:p-6">
-              <h3 class="text-base font-bold text-white">Stichwort-Regeln (Volksbank &amp; PayPal)</h3>
-              <p class="text-xs text-slate-400 mt-1 mb-4">
-                <strong>Reihenfolge-Hinweis:</strong> Spezifische Regeln weiter <strong>unten</strong> (z. B. <code class="px-1 py-0.5 rounded bg-slate-800 text-cyan-300">Abo </code> → Abos) überschreiben allgemeine Regeln weiter <strong>oben</strong> (z. B. <code class="px-1 py-0.5 rounded bg-slate-800 text-cyan-300">DB Vertrieb</code> → Mobilität).
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-base font-bold text-white">Stichwort-Regeln</h3>
+                <button onclick="applyRulesToAllTransactions()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/30 text-indigo-300 text-xs font-semibold transition-all self-start sm:self-auto">
+                  <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Regeln auf alle Transaktionen anwenden
+                </button>
+              </div>
+              <p class="text-xs text-slate-400 mb-4">
+                <strong>Reihenfolge:</strong> Der unterste/spezifischste Treffer gewinnt (z. B. <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300">Abo </code> → Abos unterhalb von <code class="px-1 py-0.5 rounded bg-slate-800 text-emerald-300">DB Vertrieb</code> → Mobilität).
               </p>
 
               <form onsubmit="addRule(event)" class="flex flex-col sm:flex-row gap-2 mb-4 p-3 rounded-xl bg-slate-950/60 border border-slate-800">
@@ -661,7 +701,7 @@
   </div>
 
   <!-- Mobile Floating Action Button -->
-  <button onclick="openAddTxModal()" class="lg:hidden fixed right-4 bottom-20 z-30 w-13 h-13 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 shadow-xl shadow-emerald-500/30 flex items-center justify-center active:scale-95 transition-transform" aria-label="Neue Buchung">
+  <button onclick="openAddTxModal()" class="lg:hidden fixed right-4 bottom-20 z-30 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 shadow-xl shadow-emerald-500/30 flex items-center justify-center active:scale-95 transition-transform" aria-label="Neue Buchung">
     <i data-lucide="plus" class="w-6 h-6 stroke-[2.6]"></i>
   </button>
 
@@ -690,7 +730,7 @@
   </nav>
 
   <!-- =========================================================
-       MODALS (Manual Tx, Portfolio Position, Account, Confirm)
+       MODALS
   ========================================================== -->
   <!-- 1. Manual Transaction Modal -->
   <div id="modal-tx" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-sm">
@@ -720,7 +760,8 @@
             <select id="m-tx-source" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
               <option value="Volksbank">Volksbank</option>
               <option value="PayPal">PayPal</option>
-              <option value="Manuell">Bar / Manuell</option>
+              <option value="Trade Republic">Trade Republic</option>
+              <option value="Manuell">Manuell / Bar</option>
             </select>
           </div>
           <div>
@@ -736,7 +777,7 @@
           <label class="block text-xs text-slate-400 mb-1">Verwendungszweck</label>
           <input id="m-tx-purpose" type="text" placeholder="Optional" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-sm">Speichern</button>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-sm">Speichern</button>
       </form>
     </div>
   </div>
@@ -756,8 +797,8 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs text-slate-400 mb-1">Ticker / ISIN</label>
-            <input id="m-pos-ticker" type="text" required placeholder="EUNL / IE00B4L5Y983" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <label class="block text-xs text-slate-400 mb-1">ISIN / Ticker</label>
+            <input id="m-pos-ticker" type="text" required placeholder="IE00B4L5Y983" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Anlageklasse</label>
@@ -771,7 +812,7 @@
         </div>
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label class="block text-xs text-slate-400 mb-1">Stückzahl</label>
+            <label class="block text-xs text-slate-400 mb-1">Anteile</label>
             <input id="m-pos-shares" type="number" step="0.0001" min="0" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white" />
           </div>
           <div>
@@ -787,7 +828,7 @@
           <label class="block text-xs text-slate-400 mb-1">Monatlicher Sparplan (€, optional)</label>
           <input id="m-pos-sparplan" type="number" step="1" min="0" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold text-sm">Position speichern</button>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-sm">Position speichern</button>
       </form>
     </div>
   </div>
@@ -802,7 +843,7 @@
       <form onsubmit="saveNewAccount(event)" class="space-y-3.5">
         <div>
           <label class="block text-xs text-slate-400 mb-1">Bezeichnung</label>
-          <input id="m-acc-name" type="text" required placeholder="z. B. ING Tagesgeld, Bafög-Kredit" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+          <input id="m-acc-name" type="text" required placeholder="z. B. Tagesgeld, Bargeld" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -810,7 +851,7 @@
             <select id="m-acc-type" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
               <option value="cash">Liquide Mittel (Cash)</option>
               <option value="invested">Investiert</option>
-              <option value="debt">Verbindlichkeit / Schuld</option>
+              <option value="debt">Verbindlichkeit</option>
             </select>
           </div>
           <div>
@@ -823,7 +864,75 @@
     </div>
   </div>
 
-  <!-- 4. Custom Confirm Modal -->
+  <!-- 4. Backup & Sync Modal -->
+  <div id="modal-backup" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 border-amber-500/25 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Backup &amp; Sync</h3>
+            <p id="last-backup-label" class="text-xs text-slate-400">Letztes Backup: Noch keins</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-backup')" class="p-1.5 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Download Backup -->
+        <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between gap-3">
+          <div>
+            <div class="font-semibold text-sm text-white">Backup exportieren</div>
+            <p class="text-xs text-slate-400 mt-1">Speichert alle Daten als <code class="text-emerald-300">.json</code>-Datei für PC/Handy-Sync.</p>
+          </div>
+          <button onclick="exportBackupJSON()" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs">
+            <i data-lucide="download" class="w-4 h-4"></i> Backup herunterladen (.json)
+          </button>
+        </div>
+
+        <!-- Restore Backup -->
+        <div id="backup-dropzone" class="p-4 rounded-2xl bg-slate-950/60 border-2 border-dashed border-slate-700 hover:border-amber-400/60 transition-all flex flex-col justify-between gap-3 cursor-pointer">
+          <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" onchange="handleBackupFileInput(event)" />
+          <div>
+            <div class="font-semibold text-sm text-white">Backup wiederherstellen</div>
+            <p class="text-xs text-slate-400 mt-1">JSON hier ablegen oder auswählen (mit Vorschau).</p>
+          </div>
+          <button type="button" onclick="document.getElementById('backup-file-input').click(); event.stopPropagation();" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs">
+            <i data-lucide="upload" class="w-4 h-4"></i> Datei auswählen
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800">
+        <button onclick="confirmClearAllData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/25 text-rose-300 text-xs font-semibold">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Alle Daten leeren (Leer starten)
+        </button>
+        <button onclick="confirmResetDemo()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Demo-Daten laden
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Backup Restore Preview Modal -->
+  <div id="modal-restore" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 border-amber-500/30 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Backup wiederherstellen?</h3>
+        <button onclick="cancelRestoreBackup()" class="p-1.5 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-300">Deine aktuellen lokalen Daten werden durch diesen Stand ersetzt:</p>
+      <div id="restore-summary-grid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="cancelRestoreBackup()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Abbrechen</button>
+        <button onclick="confirmRestoreBackup()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold">Jetzt wiederherstellen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Custom Confirm Modal -->
   <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
     <div class="glass-card w-full max-w-sm rounded-3xl p-6 border-slate-700">
       <h3 id="c-title" class="text-lg font-bold text-white">Bestätigen</h3>
@@ -842,12 +951,12 @@
        APPLICATION JAVASCRIPT
   ========================================================== -->
   <script>
-    const STORAGE_KEY = 'finanzflow_pro_v2';
+    const STORAGE_KEY = 'finanzflow_pro_v3';
 
     const EXPENSE_CATS = [
       'Fixkosten',
-      'Lebensmittel & Haushalt',
       'Abos & Verträge',
+      'Lebensmittel',
       'Mobilität',
       'Freizeit & Ausgehen',
       'Shopping & Hobbys',
@@ -860,8 +969,8 @@
 
     const CAT_COLORS = {
       'Fixkosten': '#38BDF8',
-      'Lebensmittel & Haushalt': '#34D399',
       'Abos & Verträge': '#A78BFA',
+      'Lebensmittel': '#34D399',
       'Mobilität': '#FBBF24',
       'Freizeit & Ausgehen': '#FB7185',
       'Shopping & Hobbys': '#F97316',
@@ -874,102 +983,100 @@
 
     function getDefaultState() {
       return {
-        dashMonth: '12',
+        dashMonth: '11',
         pfChartMode: 'position',
+        lastBackupAt: null,
         budgets: {
-          'Fixkosten': 750,
-          'Lebensmittel & Haushalt': 280,
-          'Abos & Verträge': 65,
+          'Fixkosten': 520,
+          'Abos & Verträge': 75,
+          'Lebensmittel': 220,
           'Mobilität': 80,
-          'Freizeit & Ausgehen': 150,
-          'Shopping & Hobbys': 120,
-          'Gesundheit & Drogerie': 50,
-          'Sonstiges': 60
+          'Freizeit & Ausgehen': 120,
+          'Shopping & Hobbys': 100,
+          'Gesundheit & Drogerie': 40,
+          'Sonstiges': 50
         },
         rules: [
-          { id: 'r1', keyword: 'MIETE', category: 'Fixkosten' },
-          { id: 'r2', keyword: 'STROM', category: 'Fixkosten' },
-          { id: 'r3', keyword: 'BU-VERSICHERUNG', category: 'Fixkosten' },
-          { id: 'r4', keyword: 'REWE', category: 'Lebensmittel & Haushalt' },
-          { id: 'r5', keyword: 'LIDL', category: 'Lebensmittel & Haushalt' },
-          { id: 'r6', keyword: 'WG-EINKAUF', category: 'Lebensmittel & Haushalt' },
-          { id: 'r7', keyword: 'DM-DROGERIE', category: 'Gesundheit & Drogerie' },
-          { id: 'r8', keyword: 'SPOTIFY', category: 'Abos & Verträge' },
-          { id: 'r9', keyword: 'NETFLIX', category: 'Abos & Verträge' },
-          { id: 'r10', keyword: 'DB VERTRIEB', category: 'Mobilität' },
-          { id: 'r11', keyword: 'ABO ', category: 'Abos & Verträge' },
-          { id: 'r12', keyword: 'LIEFERANDO', category: 'Freizeit & Ausgehen' },
-          { id: 'r13', keyword: 'AMAZON', category: 'Shopping & Hobbys' },
-          { id: 'r14', keyword: 'GEHALT', category: 'Gehalt / Vergütung' },
-          { id: 'r15', keyword: 'SPARPLAN', category: 'Sparen' },
-          { id: 'r16', keyword: 'EIGENÜBERWEISUNG', category: 'Sparen' }
+          { id: 'r1', keyword: 'Bosch', category: 'Gehalt / Vergütung' },
+          { id: 'r2', keyword: 'Miete', category: 'Fixkosten' },
+          { id: 'r3', keyword: 'Berufsunfähigkeit', category: 'Fixkosten' },
+          { id: 'r4', keyword: 'REWE', category: 'Lebensmittel' },
+          { id: 'r5', keyword: 'LIDL', category: 'Lebensmittel' },
+          { id: 'r6', keyword: 'EDEKA', category: 'Lebensmittel' },
+          { id: 'r7', keyword: 'Mitbewohner', category: 'Lebensmittel' },
+          { id: 'r8', keyword: 'DB Vertrieb', category: 'Mobilität' },
+          { id: 'r9', keyword: 'Abo ', category: 'Abos & Verträge' },
+          { id: 'r10', keyword: 'Fitness First', category: 'Abos & Verträge' },
+          { id: 'r11', keyword: 'Spotify', category: 'Abos & Verträge' },
+          { id: 'r12', keyword: 'Trade Republic', category: 'Sparen' },
+          { id: 'r13', keyword: 'Sparplan', category: 'Sparen' }
         ],
         transactions: [
-          // Dezember
-          { id: 't1', date: '2026-12-01', source: 'Volksbank', recipient: 'TechCorp GmbH', purpose: 'Gehalt Werkstudent Dez', amount: 1850.00, manualCategory: null },
-          { id: 't2', date: '2026-12-01', source: 'Volksbank', recipient: 'Hausverwaltung', purpose: 'Miete WG-Zimmer Dez', amount: -580.00, manualCategory: null },
-          { id: 't3', date: '2026-12-02', source: 'Volksbank', recipient: 'Allianz', purpose: 'BU-Versicherung', amount: -62.50, manualCategory: null },
-          { id: 't4', date: '2026-12-02', source: 'Volksbank', recipient: 'EnBW Energie', purpose: 'Abschlag Strom', amount: -48.00, manualCategory: null },
-          { id: 't5', date: '2026-12-02', source: 'Volksbank', recipient: 'Trade Republic', purpose: 'ETF Sparplan MSCI World', amount: -300.00, manualCategory: null },
-          { id: 't6', date: '2026-12-03', source: 'Volksbank', recipient: 'DB Vertrieb GmbH', purpose: 'Abo 494730846 zum 01.12.', amount: -49.00, manualCategory: null },
-          { id: 't7', date: '2026-12-03', source: 'Volksbank', recipient: 'REWE Markt', purpose: 'Wocheneinkauf WG', amount: -92.40, manualCategory: null },
-          { id: 't8', date: '2026-12-03', source: 'PayPal', recipient: 'Lukas M.', purpose: 'WG-Einkauf Rückzahlung', amount: 46.20, manualCategory: null },
-          { id: 't9', date: '2026-12-04', source: 'PayPal', recipient: 'Spotify AB', purpose: 'Spotify Student', amount: -5.99, manualCategory: null },
-          { id: 't10', date: '2026-12-05', source: 'Volksbank', recipient: 'DB Vertrieb GmbH', purpose: 'Ihr Auftrag 199316260925 ICE', amount: -34.90, manualCategory: null },
-          { id: 't11', date: '2026-12-06', source: 'PayPal', recipient: 'Lieferando.de', purpose: 'Pizza Abend', amount: -27.50, manualCategory: null },
-          { id: 't12', date: '2026-12-07', source: 'Volksbank', recipient: 'Zweitkonto ING', purpose: 'Eigenüberweisung', amount: 300.00, manualCategory: null },
-          { id: 't13', date: '2026-12-08', source: 'Volksbank', recipient: 'Lidl sagt Danke', purpose: 'Lebensmittel', amount: -61.80, manualCategory: null },
-          { id: 't14', date: '2026-12-09', source: 'Manuell', recipient: 'Bäckerei', purpose: 'Kaffee & Brezel', amount: -6.40, manualCategory: 'Freizeit & Ausgehen' },
-          // November
-          { id: 't15', date: '2026-11-01', source: 'Volksbank', recipient: 'TechCorp GmbH', purpose: 'Gehalt Werkstudent Nov', amount: 1850.00, manualCategory: null },
-          { id: 't16', date: '2026-11-01', source: 'Volksbank', recipient: 'Hausverwaltung', purpose: 'Miete WG-Zimmer Nov', amount: -580.00, manualCategory: null },
-          { id: 't17', date: '2026-11-02', source: 'Volksbank', recipient: 'Trade Republic', purpose: 'ETF Sparplan MSCI World', amount: -300.00, manualCategory: null },
-          { id: 't18', date: '2026-11-05', source: 'Volksbank', recipient: 'REWE Markt', purpose: 'Einkauf', amount: -145.00, manualCategory: null },
-          { id: 't19', date: '2026-11-12', source: 'PayPal', recipient: 'Amazon EU', purpose: 'USB-C Hub', amount: -59.90, manualCategory: null }
+          { id: 't1', date: '2026-10-01', source: 'Volksbank', recipient: 'Bosch GmbH', purpose: 'Ausbildungsvergütung Okt', amount: 1450.00, category: 'Gehalt / Vergütung' },
+          { id: 't2', date: '2026-10-02', source: 'Volksbank', recipient: 'Vermieter WG', purpose: 'Miete Oktober', amount: -460.00, category: 'Fixkosten' },
+          { id: 't3', date: '2026-10-03', source: 'Volksbank', recipient: 'Trade Republic Bank', purpose: 'Monatlicher ETF Sparplan', amount: -300.00, category: 'Sparen' },
+          { id: 't4', date: '2026-10-05', source: 'Volksbank', recipient: 'REWE Markt', purpose: 'WG Wocheneinkauf', amount: -88.50, category: 'Lebensmittel' },
+          { id: 't5', date: '2026-10-06', source: 'PayPal', recipient: 'Mitbewohner Max', purpose: 'Hälfte REWE Einkauf', amount: 44.25, category: 'Lebensmittel' },
+          { id: 't6', date: '2026-10-12', source: 'Volksbank', recipient: 'DB Vertrieb GmbH', purpose: 'Abo 494730846 Deutschlandticket', amount: -58.00, category: 'Abos & Verträge' },
+          { id: 't7', date: '2026-11-01', source: 'Volksbank', recipient: 'Bosch GmbH', purpose: 'Ausbildungsvergütung Nov', amount: 1450.00, category: 'Gehalt / Vergütung' },
+          { id: 't8', date: '2026-11-02', source: 'Volksbank', recipient: 'Vermieter WG', purpose: 'Miete November', amount: -460.00, category: 'Fixkosten' },
+          { id: 't9', date: '2026-11-02', source: 'Volksbank', recipient: 'Allianz BU', purpose: 'Berufsunfähigkeit Nov', amount: -42.00, category: 'Fixkosten' },
+          { id: 't10', date: '2026-11-03', source: 'Volksbank', recipient: 'Trade Republic Bank', purpose: 'ETF Sparplan Nov', amount: -350.00, category: 'Sparen' },
+          { id: 't11', date: '2026-11-05', source: 'Volksbank', recipient: 'DB Vertrieb GmbH', purpose: 'Abo 494730846 Deutschlandticket', amount: -58.00, category: 'Abos & Verträge' },
+          { id: 't12', date: '2026-11-07', source: 'Volksbank', recipient: 'REWE Markt', purpose: 'WG Einkauf', amount: -112.40, category: 'Lebensmittel' },
+          { id: 't13', date: '2026-11-08', source: 'PayPal', recipient: 'Mitbewohner Max', purpose: 'WG Einkauf Anteil', amount: 56.20, category: 'Lebensmittel' },
+          { id: 't14', date: '2026-11-11', source: 'Volksbank', recipient: 'LIDL Filiale', purpose: 'Lebensmittel', amount: -64.30, category: 'Lebensmittel' },
+          { id: 't15', date: '2026-11-15', source: 'Volksbank', recipient: 'DB Vertrieb GmbH', purpose: 'ICE Ticket Heimfahrt', amount: -39.90, category: 'Mobilität' },
+          { id: 't16', date: '2026-11-18', source: 'PayPal', recipient: 'Kino & Burger', purpose: 'Abend mit Freunden', amount: -46.50, category: 'Freizeit & Ausgehen' },
+          { id: 't17', date: '2026-11-22', source: 'PayPal', recipient: 'Elektronik Shop', purpose: 'Mikrocontroller & Bauteile', amount: -54.00, category: 'Shopping & Hobbys' }
         ],
         portfolio: [
-          { id: 'p1', name: 'iShares Core MSCI World', ticker: 'EUNL', assetClass: 'ETF', shares: 48.5, buyPrice: 82.40, currentPrice: 98.20, sparplan: 200 },
-          { id: 'p2', name: 'iShares Core EM IMI', ticker: 'IS3N', assetClass: 'ETF', shares: 35.0, buyPrice: 28.50, currentPrice: 31.80, sparplan: 75 },
-          { id: 'p3', name: 'Apple Inc.', ticker: 'AAPL', assetClass: 'Aktie', shares: 4.2, buyPrice: 175.00, currentPrice: 214.50, sparplan: 25 },
-          { id: 'p4', name: 'Trade Republic Zinskonto', ticker: 'CASH', assetClass: 'Cash/Zinsen', shares: 1, buyPrice: 1450.00, currentPrice: 1450.00, sparplan: 0 }
+          { id: 'p1', name: 'iShares Core MSCI World', ticker: 'IE00B4L5Y983', assetClass: 'ETF', shares: 48.5, buyPrice: 88.20, currentPrice: 101.40, sparplan: 250 },
+          { id: 'p2', name: 'iShares Core MSCI EM IMI', ticker: 'IE00BKM4GZ66', assetClass: 'ETF', shares: 35.0, buyPrice: 30.50, currentPrice: 34.10, sparplan: 100 },
+          { id: 'p3', name: 'TR Zinskonto (Cash)', ticker: 'EUR-CASH', assetClass: 'Cash/Zinsen', shares: 1, buyPrice: 1200.00, currentPrice: 1200.00, sparplan: 0 }
         ],
         accounts: [
-          { id: 'a1', name: 'Volksbank Girokonto', type: 'cash', balance: 1840.50 },
-          { id: 'a2', name: 'Tagesgeld / Zweitkonto', type: 'cash', balance: 3200.00 },
-          { id: 'a3', name: 'PayPal-Guthaben', type: 'cash', balance: 124.80 },
-          { id: 'a4', name: 'Bargeld / Sonstiges', type: 'cash', balance: 180.00 },
-          { id: 'a5', name: 'Schulden / Kredite', type: 'debt', balance: 0.00 }
+          { id: 'a1', name: 'Volksbank Girokonto', type: 'cash', balance: 1850.00 },
+          { id: 'a2', name: 'Tagesgeld Rücklage', type: 'cash', balance: 2500.00 },
+          { id: 'a3', name: 'Bargeld', type: 'cash', balance: 120.00 }
         ],
         networthHistory: [
-          { label: 'Jul 26', value: 9850 },
-          { label: 'Aug 26', value: 10420 },
-          { label: 'Sep 26', value: 11100 },
-          { label: 'Okt 26', value: 11890 },
-          { label: 'Nov 26', value: 12650 }
+          { month: '2026-08', value: 9850 },
+          { month: '2026-09', value: 10420 },
+          { month: '2026-10', value: 11180 },
+          { month: '2026-11', value: 11781.40 }
         ]
       };
     }
 
-    let state = getDefaultState();
+    let state = null;
     let currentView = 'dashboard';
     let importMode = 'volksbank';
     let pendingImportRows = [];
+    let pendingTRPreview = null;
+    let pendingRestoreState = null;
     let manualTxType = 'expense';
 
-    // Chart instances
-    let charts = {};
+    let chartDashPie = null;
+    let chartDashYearly = null;
+    let chartPfPie = null;
+    let chartNwPie = null;
+    let chartNwLine = null;
 
+    // =========================================================
+    // STORAGE & HELPERS
+    // =========================================================
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...getDefaultState(), ...parsed };
+          state = { ...getDefaultState(), ...JSON.parse(raw) };
         } else {
+          state = getDefaultState();
           saveState();
         }
-      } catch (e) {
-        console.error(e);
+      } catch {
+        state = getDefaultState();
       }
     }
 
@@ -977,138 +1084,100 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // =========================================================
-    // FORMATTING & HELPERS
-    // =========================================================
-    function fmtEur(v) {
-      return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(v || 0);
+    function fmtEUR(num) {
+      return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(Number(num) || 0);
     }
-    function fmtPct(v) {
-      return `${(v || 0).toFixed(1).replace('.', ',')} %`;
+
+    function fmtPct(num) {
+      return (Number(num) || 0).toFixed(1).replace('.', ',') + ' %';
     }
-    function fmtDate(iso) {
-      if (!iso) return '';
-      const p = iso.split('-');
-      return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
-    function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+
     function showToast(msg, type = 'success') {
-      const c = document.getElementById('toast-container');
+      const container = document.getElementById('toast-container');
+      const colors = type === 'error'
+        ? 'bg-rose-500/95 text-white border-rose-400'
+        : type === 'info'
+          ? 'bg-indigo-500/95 text-white border-indigo-400'
+          : 'bg-emerald-500/95 text-slate-950 border-emerald-400 font-semibold';
       const el = document.createElement('div');
-      const cls = type === 'error' ? 'bg-rose-500 text-white' : type === 'info' ? 'bg-cyan-500 text-slate-950' : 'bg-emerald-500 text-slate-950';
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold transition-all ${cls}`;
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs sm:text-sm transition-all duration-300 ${colors}`;
       el.textContent = msg;
-      c.appendChild(el);
-      setTimeout(() => { el.classList.add('opacity-0'); setTimeout(() => el.remove(), 300); }, 2800);
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
     }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-    function openConfirm(title, msg, cb) {
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openConfirm(title, msg, onOk) {
       document.getElementById('c-title').textContent = title;
       document.getElementById('c-msg').textContent = msg;
-      document.getElementById('c-ok').onclick = () => { cb(); closeModal('modal-confirm'); };
+      const btn = document.getElementById('c-ok');
+      btn.onclick = () => { closeModal('modal-confirm'); onOk(); };
       document.getElementById('modal-confirm').classList.remove('hidden');
     }
 
-    // =========================================================
-    // CATEGORIZATION & ACCOUNTING ENGINE
-    // =========================================================
-    function getAutoCategory(tx) {
-      const hay = `${tx.recipient || ''} ${tx.purpose || ''}`.toLowerCase();
+    function getTxMonth(dateStr) {
+      if (!dateStr) return null;
+      const parts = dateStr.split('-');
+      return parts.length >= 2 ? parseInt(parts[1], 10) : null;
+    }
+
+    function categorizeText(recipient, purpose, amount) {
+      const haystack = `${recipient || ''} ${purpose || ''}`.toLowerCase();
       let matched = null;
+      // Bottom-most (most specific) rule wins
       for (const r of state.rules) {
-        if (r.keyword && hay.includes(r.keyword.toLowerCase())) {
+        if (r.keyword && haystack.includes(r.keyword.toLowerCase())) {
           matched = r.category;
         }
       }
       if (matched) return matched;
-      return tx.amount > 0 ? 'Sonstige Einnahmen' : 'Sonstiges';
-    }
-    function getEffCat(tx) { return tx.manualCategory || getAutoCategory(tx); }
-
-    function computeMetrics(txList) {
-      let income = 0, invested = 0;
-      const rawCat = {};
-      EXPENSE_CATS.forEach(c => rawCat[c] = 0);
-
-      for (const tx of txList) {
-        const cat = getEffCat(tx);
-        const amt = Number(tx.amount) || 0;
-        if (INCOME_CATS.includes(cat)) {
-          income += amt;
-        } else if (cat === SPECIAL_CAT) {
-          if (amt < 0) invested += Math.abs(amt);
-        } else if (EXPENSE_CATS.includes(cat)) {
-          rawCat[cat] += amt; // repayments (+) reduce expenses (-)
-        } else {
-          rawCat['Sonstiges'] += amt;
-        }
-      }
-
-      const catExpenses = {};
-      let totalExpenses = 0;
-      EXPENSE_CATS.forEach(c => {
-        const spent = Math.max(0, -rawCat[c]);
-        catExpenses[c] = spent;
-        totalExpenses += spent;
-      });
-
-      const netSaved = income - totalExpenses;
-      const savingsRate = income > 0 ? (netSaved / income) * 100 : 0;
-      const freeCash = netSaved - invested;
-
-      return { income, totalExpenses, netSaved, savingsRate, invested, freeCash, catExpenses };
-    }
-
-    function getPortfolioTotals() {
-      let totalVal = 0, totalCost = 0, totalSparplan = 0;
-      state.portfolio.forEach(p => {
-        totalVal += (Number(p.shares) || 0) * (Number(p.currentPrice) || 0);
-        totalCost += (Number(p.shares) || 0) * (Number(p.buyPrice) || 0);
-        totalSparplan += (Number(p.sparplan) || 0);
-      });
-      const retEur = totalVal - totalCost;
-      const retPct = totalCost > 0 ? (retEur / totalCost) * 100 : 0;
-      return { totalVal, totalCost, retEur, retPct, totalSparplan };
+      return amount > 0 ? 'Sonstige Einnahmen' : 'Sonstiges';
     }
 
     // =========================================================
     // NAVIGATION
     // =========================================================
-    function switchView(v) {
-      currentView = v;
-      ['dashboard', 'transactions', 'import', 'portfolio', 'networth', 'rules'].forEach(id => {
-        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v);
+    function switchView(view) {
+      currentView = view;
+      ['dashboard', 'transactions', 'import', 'portfolio', 'networth', 'rules'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
       });
+
       document.querySelectorAll('.nav-btn').forEach(b => {
-        const act = b.dataset.view === v;
-        b.className = act
-          ? 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 transition-all'
-          : 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all';
+        const active = b.dataset.view === view;
+        b.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+          active ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-semibold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+        }`;
       });
+
       document.querySelectorAll('.mobile-nav-btn').forEach(b => {
-        const act = b.dataset.view === v;
-        b.className = act
-          ? 'mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-emerald-400'
-          : 'mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-400';
+        const active = b.dataset.view === view;
+        b.className = `mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors ${
+          active ? 'text-emerald-400 font-bold' : 'text-slate-400'
+        }`;
       });
+
       renderCurrentView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
     }
 
     function renderCurrentView() {
       if (currentView === 'dashboard') renderDashboard();
       if (currentView === 'transactions') renderTransactions();
-      if (currentView === 'import') updateImportUI();
       if (currentView === 'portfolio') renderPortfolio();
       if (currentView === 'networth') renderNetworth();
       if (currentView === 'rules') renderRules();
-      lucide.createIcons();
     }
 
     // =========================================================
-    // 1. RENDER DASHBOARD
+    // 1. DASHBOARD
     // =========================================================
     function onDashMonthChange() {
       state.dashMonth = document.getElementById('dash-month-filter').value;
@@ -1116,395 +1185,634 @@
       renderDashboard();
     }
 
-    function renderDashboard() {
-      document.getElementById('dash-month-filter').value = state.dashMonth;
-      const mFilter = state.dashMonth;
-      const txFiltered = mFilter === 'ALL'
-        ? state.transactions
-        : state.transactions.filter(t => t.date && parseInt(t.date.split('-')[1], 10) === parseInt(mFilter, 10));
+    function computePeriodMetrics(txs) {
+      let income = 0;
+      let savingsOut = 0;
+      const catNet = {};
+      EXPENSE_CATS.forEach(c => catNet[c] = 0);
 
-      const m = computeMetrics(txFiltered);
+      for (const tx of txs) {
+        const amt = Number(tx.amount) || 0;
+        if (tx.category === SPECIAL_CAT) {
+          // Sparen: neither income nor expense, track outflows for pie & breakdown
+          if (amt < 0) savingsOut += Math.abs(amt);
+        } else if (INCOME_CATS.includes(tx.category)) {
+          if (amt > 0) income += amt;
+        } else if (EXPENSE_CATS.includes(tx.category)) {
+          // Refunds (positive amounts) reduce the expense category directly!
+          catNet[tx.category] += (-amt);
+        } else {
+          if (amt < 0) catNet['Sonstiges'] += Math.abs(amt);
+          else income += amt;
+        }
+      }
 
-      // Top 3 KPIs
-      document.getElementById('kpi-income').textContent = fmtEur(m.income);
-      document.getElementById('kpi-expenses').textContent = fmtEur(m.totalExpenses);
-      const netEl = document.getElementById('kpi-net');
-      netEl.textContent = fmtEur(m.netSaved);
-      netEl.className = `text-2xl md:text-3xl font-extrabold mt-3 ${m.netSaved >= 0 ? 'text-cyan-400' : 'text-rose-400'}`;
-
-      // Transparent Savings Rate Box
-      document.getElementById('sq-rate-big').textContent = fmtPct(m.savingsRate);
-      document.getElementById('sq-abs-big').textContent = fmtEur(m.netSaved);
-      document.getElementById('sq-formula-values').textContent = `(${fmtEur(m.income)} − ${fmtEur(m.totalExpenses)}) / ${fmtEur(m.income)}`;
-
-      const invPct = m.income > 0 ? (m.invested / m.income) * 100 : 0;
-      const cashPct = m.income > 0 ? (m.freeCash / m.income) * 100 : 0;
-      const expPct = m.income > 0 ? (m.totalExpenses / m.income) * 100 : 0;
-
-      document.getElementById('sq-invested-eur').textContent = fmtEur(m.invested);
-      document.getElementById('sq-invested-pct').textContent = fmtPct(invPct);
-      document.getElementById('sq-cash-eur').textContent = fmtEur(m.freeCash);
-      document.getElementById('sq-cash-pct').textContent = fmtPct(cashPct);
-      document.getElementById('sq-exp-eur').textContent = fmtEur(m.totalExpenses);
-      document.getElementById('sq-exp-pct').textContent = fmtPct(expPct);
-
-      document.getElementById('sq-bar-invested').style.width = `${Math.max(0, Math.min(100, invPct))}%`;
-      document.getElementById('sq-bar-cash').style.width = `${Math.max(0, Math.min(100 - Math.max(0, invPct), cashPct))}%`;
-
-      // Budget Bars
-      let totalBudget = 0, barsHtml = '';
-      EXPENSE_CATS.forEach(cat => {
-        const b = Number(state.budgets[cat]) || 0;
-        const s = m.catExpenses[cat] || 0;
-        totalBudget += b;
-        const pct = b > 0 ? (s / b) * 100 : (s > 0 ? 100 : 0);
-        const barCol = pct >= 100 ? 'bg-rose-500' : pct >= 85 ? 'bg-amber-400' : 'bg-emerald-400';
-        const txtCol = pct >= 100 ? 'text-rose-400' : pct >= 85 ? 'text-amber-400' : 'text-emerald-400';
-        barsHtml += `
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-xs sm:text-sm">
-              <div class="flex items-center gap-2 font-medium text-slate-200">
-                <span class="w-2.5 h-2.5 rounded-full" style="background:${CAT_COLORS[cat]}"></span>${cat}
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-white">${fmtEur(s)}</span>
-                <span class="text-slate-500">/ ${fmtEur(b)}</span>
-                <span class="w-10 text-right font-bold text-xs ${txtCol}">${Math.round(pct)}%</span>
-              </div>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full ${barCol} transition-all duration-500" style="width:${Math.min(100, pct)}%"></div>
-            </div>
-          </div>`;
+      let expenses = 0;
+      EXPENSE_CATS.forEach(c => {
+        catNet[c] = Math.max(0, catNet[c]);
+        expenses += catNet[c];
       });
-      document.getElementById('dash-budget-bars').innerHTML = barsHtml;
-      document.getElementById('dash-budget-pill').textContent = `Gesamt: ${fmtEur(m.totalExpenses)} / ${fmtEur(totalBudget)}`;
+
+      const net = income - expenses;
+      const savingsRate = income > 0 ? (net / income) * 100 : 0;
+      const freeCash = net - savingsOut;
+      return { income, expenses, net, savingsRate, savingsOut, freeCash, catNet };
+    }
+
+    function renderDashboard() {
+      const mFilter = state.dashMonth || 'ALL';
+      document.getElementById('dash-month-filter').value = mFilter;
       document.getElementById('dash-all-warning').classList.toggle('hidden', mFilter !== 'ALL');
 
-      // Charts
-      Chart.defaults.color = '#94a3b8';
-      Chart.defaults.font.family = 'Inter, sans-serif';
+      const filtered = state.transactions.filter(t => mFilter === 'ALL' || String(getTxMonth(t.date)) === String(mFilter));
+      const m = computePeriodMetrics(filtered);
 
-      // Doughnut: Expenses + Sparen
-      const pLabels = [], pData = [], pCols = [];
-      EXPENSE_CATS.forEach(c => { if (m.catExpenses[c] > 0) { pLabels.push(c); pData.push(m.catExpenses[c]); pCols.push(CAT_COLORS[c]); } });
-      if (m.invested > 0) { pLabels.push('Sparen (Investiert)'); pData.push(m.invested); pCols.push(CAT_COLORS['Sparen']); }
+      document.getElementById('kpi-income').textContent = fmtEUR(m.income);
+      document.getElementById('kpi-expenses').textContent = fmtEUR(m.expenses);
+      const netEl = document.getElementById('kpi-net');
+      netEl.textContent = fmtEUR(m.net);
+      netEl.className = `text-2xl md:text-3xl font-extrabold mt-3 ${m.net >= 0 ? 'text-indigo-300' : 'text-rose-400'}`;
 
-      destroyChart('dashPie');
-      charts.dashPie = new Chart(document.getElementById('chart-dash-pie'), {
+      // Transparente Sparquote
+      document.getElementById('sq-rate-big').textContent = fmtPct(m.savingsRate);
+      document.getElementById('sq-abs-big').textContent = fmtEUR(m.net);
+      document.getElementById('sq-formula-values').textContent = `(${fmtEUR(m.income)} − ${fmtEUR(m.expenses)}) / ${fmtEUR(m.income)}`;
+
+      const invPct = m.income > 0 ? Math.max(0, (m.savingsOut / m.income) * 100) : 0;
+      const cashPct = m.income > 0 ? Math.max(0, (m.freeCash / m.income) * 100) : 0;
+      const expPct = m.income > 0 ? Math.max(0, (m.expenses / m.income) * 100) : 0;
+
+      document.getElementById('sq-bar-invested').style.width = `${Math.min(100, invPct)}%`;
+      document.getElementById('sq-bar-cash').style.width = `${Math.min(100 - Math.min(100, invPct), cashPct)}%`;
+
+      document.getElementById('sq-invested-eur').textContent = fmtEUR(m.savingsOut);
+      document.getElementById('sq-invested-pct').textContent = fmtPct(invPct);
+      document.getElementById('sq-cash-eur').textContent = fmtEUR(m.freeCash);
+      document.getElementById('sq-cash-pct').textContent = fmtPct(m.income > 0 ? (m.freeCash / m.income) * 100 : 0);
+      document.getElementById('sq-exp-eur').textContent = fmtEUR(m.expenses);
+      document.getElementById('sq-exp-pct').textContent = fmtPct(expPct);
+
+      // Budget Ampel Bars
+      let totalBudget = 0;
+      const barsHtml = EXPENSE_CATS.map(cat => {
+        const spent = m.catNet[cat] || 0;
+        const limit = Number(state.budgets[cat]) || 0;
+        totalBudget += limit;
+        const ratio = limit > 0 ? (spent / limit) * 100 : (spent > 0 ? 100 : 0);
+        const barColor = ratio >= 100 ? 'bg-rose-500' : ratio >= 85 ? 'bg-amber-400' : 'bg-emerald-400';
+        const badgeColor = ratio >= 100 ? 'text-rose-300 bg-rose-500/15' : ratio >= 85 ? 'text-amber-300 bg-amber-500/15' : 'text-emerald-300 bg-emerald-500/15';
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slate-200 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${CAT_COLORS[cat]}"></span>${esc(cat)}
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="text-slate-300 font-medium">${fmtEUR(spent)} <span class="text-slate-500">/ ${fmtEUR(limit)}</span></span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${badgeColor}">${Math.round(ratio)}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden">
+              <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width:${Math.min(100, ratio)}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('dash-budget-bars').innerHTML = barsHtml;
+      document.getElementById('dash-budget-pill').textContent = `Gesamt: ${fmtEUR(m.expenses)} / ${fmtEUR(totalBudget)}`;
+
+      // Doughnut Chart (Expenses + Sparen)
+      const pieLabels = [];
+      const pieData = [];
+      const pieColors = [];
+      EXPENSE_CATS.forEach(c => {
+        if (m.catNet[c] > 0) { pieLabels.push(c); pieData.push(m.catNet[c]); pieColors.push(CAT_COLORS[c]); }
+      });
+      if (m.savingsOut > 0) {
+        pieLabels.push('Sparen'); pieData.push(m.savingsOut); pieColors.push(CAT_COLORS['Sparen']);
+      }
+
+      if (chartDashPie) chartDashPie.destroy();
+      chartDashPie = new Chart(document.getElementById('chart-dash-pie'), {
         type: 'doughnut',
         data: {
-          labels: pLabels.length ? pLabels : ['Keine Daten'],
-          datasets: [{ data: pData.length ? pData : [1], backgroundColor: pData.length ? pCols : ['#1e293b'], borderColor: '#020617', borderWidth: 2 }]
+          labels: pieLabels.length ? pieLabels : ['Keine Daten'],
+          datasets: [{ data: pieData.length ? pieData : [1], backgroundColor: pieColors.length ? pieColors : ['#1e293b'], borderWidth: 0, hoverOffset: 6 }]
         },
         options: {
-          responsive: true, maintainAspectRatio: false, cutout: '62%',
+          responsive: true, maintainAspectRatio: false, cutout: '66%',
           plugins: {
-            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
-            tooltip: {
-              callbacks: {
-                label: ctx => {
-                  if (!pData.length) return ' 0,00 €';
-                  const sum = ctx.dataset.data.reduce((a, b) => a + b, 0);
-                  return ` ${ctx.label}: ${fmtEur(ctx.raw)} (${((ctx.raw / sum) * 100).toFixed(1)}%)`;
-                }
-              }
-            }
+            legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 10, padding: 12, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${fmtEUR(ctx.raw)}` } }
           }
         }
       });
 
-      // Bar 1: Budget vs Actual
-      const bVals = EXPENSE_CATS.map(c => Number(state.budgets[c]) || 0);
-      const aVals = EXPENSE_CATS.map(c => m.catExpenses[c] || 0);
-      destroyChart('dashBudgetBar');
-      charts.dashBudgetBar = new Chart(document.getElementById('chart-dash-budget-bar'), {
-        type: 'bar',
-        data: {
-          labels: EXPENSE_CATS.map(c => c.split(' ')[0]),
-          datasets: [
-            { label: 'Budget', data: bVals, backgroundColor: 'rgba(148,163,184,0.25)', borderRadius: 5 },
-            { label: 'Ist-Ausgaben', data: aVals, backgroundColor: aVals.map((v, i) => bVals[i] > 0 && v >= bVals[i] ? '#f43f5e' : bVals[i] > 0 && v >= bVals[i] * 0.85 ? '#fbbf24' : '#34d399'), borderRadius: 5 }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(148,163,184,0.08)' } } },
-          plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtEur(c.raw)}` } } }
-        }
-      });
-
-      // Bar 2: Yearly Jan-Dez
-      const yInc = [], yExp = [];
+      // 12-Month Bar Chart
+      const incByM = Array(12).fill(0);
+      const expByM = Array(12).fill(0);
       for (let i = 1; i <= 12; i++) {
-        const mTx = state.transactions.filter(t => t.date && parseInt(t.date.split('-')[1], 10) === i);
-        const mm = computeMetrics(mTx);
-        yInc.push(mm.income);
-        yExp.push(mm.totalExpenses);
+        const mTxs = state.transactions.filter(t => getTxMonth(t.date) === i);
+        const mm = computePeriodMetrics(mTxs);
+        incByM[i - 1] = mm.income;
+        expByM[i - 1] = mm.expenses;
       }
-      destroyChart('dashYearly');
-      charts.dashYearly = new Chart(document.getElementById('chart-dash-yearly'), {
+
+      if (chartDashYearly) chartDashYearly.destroy();
+      chartDashYearly = new Chart(document.getElementById('chart-dash-yearly'), {
         type: 'bar',
         data: {
           labels: MONTHS_SHORT,
           datasets: [
-            { label: 'Einnahmen', data: yInc, backgroundColor: '#34d399', borderRadius: 4 },
-            { label: 'Ausgaben', data: yExp, backgroundColor: '#fb7185', borderRadius: 4 }
+            { label: 'Einnahmen', data: incByM, backgroundColor: '#34D399', borderRadius: 6 },
+            { label: 'Ausgaben', data: expByM, backgroundColor: '#FB7185', borderRadius: 6 }
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(148,163,184,0.08)' } } },
-          plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtEur(c.raw)}` } } }
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
+            y: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8', callback: v => v + ' €' } }
+          },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', boxWidth: 10 } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${fmtEUR(ctx.raw)}` } }
+          }
         }
       });
     }
 
-    function destroyChart(key) { if (charts[key]) { charts[key].destroy(); charts[key] = null; } }
+    // =========================================================
+    // 2. TRANSAKTIONEN
+    // =========================================================
+    function populateCatSelects() {
+      const filterSel = document.getElementById('tx-cat-filter');
+      const cur = filterSel.value;
+      filterSel.innerHTML = '<option value="ALL">Alle Kategorien</option>' + ALL_CATS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (cur) filterSel.value = cur;
 
-    // =========================================================
-    // 2. RENDER TRANSACTIONS
-    // =========================================================
+      const mSel = document.getElementById('m-tx-cat');
+      mSel.innerHTML = ALL_CATS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
+      const rSel = document.getElementById('new-rule-cat');
+      rSel.innerHTML = ALL_CATS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    }
+
     function renderTransactions() {
-      const catSel = document.getElementById('tx-cat-filter');
-      if (catSel.options.length <= 1) {
-        catSel.innerHTML = `<option value="ALL">Alle Kategorien</option>` + ALL_CATS.map(c => `<option value="${c}">${c}</option>`).join('');
-      }
       const q = (document.getElementById('tx-search').value || '').toLowerCase();
-      const mF = document.getElementById('tx-month-filter').value;
-      const cF = catSel.value;
-      const sF = document.getElementById('tx-source-filter').value;
+      const m = document.getElementById('tx-month-filter').value;
+      const c = document.getElementById('tx-cat-filter').value;
+      const s = document.getElementById('tx-source-filter').value;
 
-      const list = state.transactions.filter(t => {
-        const eff = getEffCat(t);
-        if (mF !== 'ALL' && (!t.date || parseInt(t.date.split('-')[1], 10) !== parseInt(mF, 10))) return false;
-        if (cF !== 'ALL' && eff !== cF) return false;
-        if (sF !== 'ALL' && (t.source || 'Manuell') !== sF) return false;
-        if (q && !`${t.recipient} ${t.purpose} ${eff}`.toLowerCase().includes(q)) return false;
-        return true;
-      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const list = state.transactions
+        .filter(t => {
+          if (m !== 'ALL' && String(getTxMonth(t.date)) !== m) return false;
+          if (c !== 'ALL' && t.category !== c) return false;
+          if (s !== 'ALL' && (t.source || 'Manuell') !== s) return false;
+          if (q && !`${t.recipient} ${t.purpose}`.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-      document.getElementById('tx-count-label').textContent = `${list.length} Buchungen`;
+      document.getElementById('tx-count-label').textContent = `${list.length} Buchung${list.length === 1 ? '' : 'en'}`;
 
-      const badgeFor = src => {
-        if (src === 'Volksbank') return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/25">Volksbank</span>';
-        if (src === 'PayPal') return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">PayPal</span>';
-        return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-700/60 text-slate-300">Manuell</span>';
-      };
+      const catOptions = (selected) => ALL_CATS.map(cat => `<option value="${esc(cat)}" ${cat === selected ? 'selected' : ''}>${esc(cat)}</option>`).join('');
 
-      let tHtml = '', mHtml = '';
-      list.forEach(t => {
-        const eff = getEffCat(t);
-        const pos = t.amount >= 0;
-        const opts = ALL_CATS.map(c => `<option value="${c}" ${c === eff ? 'selected' : ''}>${c}</option>`).join('');
-        tHtml += `
-          <tr class="hover:bg-slate-800/40">
-            <td class="py-3 px-4 text-xs text-slate-400 whitespace-nowrap">${fmtDate(t.date)}</td>
-            <td class="py-3 px-4">${badgeFor(t.source)}</td>
-            <td class="py-3 px-4 max-w-xs"><div class="font-semibold text-white truncate">${esc(t.recipient)}</div><div class="text-xs text-slate-400 truncate">${esc(t.purpose)}</div></td>
-            <td class="py-3 px-4"><select onchange="setTxCat('${t.id}', this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">${opts}</select></td>
-            <td class="py-3 px-4 text-right font-bold whitespace-nowrap ${pos ? 'text-emerald-400' : 'text-rose-400'}">${pos ? '+' : ''}${fmtEur(t.amount)}</td>
-            <td class="py-3 px-4"><button onclick="delTx('${t.id}')" class="text-slate-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
-          </tr>`;
-        mHtml += `
-          <div class="glass-card rounded-2xl p-4 space-y-2.5">
-            <div class="flex justify-between items-start gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 mb-1">${badgeFor(t.source)}<span class="text-[11px] text-slate-500">${fmtDate(t.date)}</span></div>
-                <div class="font-semibold text-sm text-white truncate">${esc(t.recipient)}</div>
-                <div class="text-xs text-slate-400 truncate">${esc(t.purpose)}</div>
-              </div>
-              <div class="font-bold text-sm shrink-0 ${pos ? 'text-emerald-400' : 'text-rose-400'}">${pos ? '+' : ''}${fmtEur(t.amount)}</div>
+      const tbody = document.getElementById('tx-table-body');
+      tbody.innerHTML = list.length ? list.map(t => `
+        <tr class="hover:bg-slate-800/40 transition-colors">
+          <td class="py-3 px-4 text-xs text-slate-400 whitespace-nowrap">${esc(t.date)}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-300">${esc(t.source || 'Manuell')}</span></td>
+          <td class="py-3 px-4">
+            <div class="font-semibold text-white text-sm">${esc(t.recipient)}</div>
+            <div class="text-xs text-slate-400 truncate max-w-xs">${esc(t.purpose || '')}</div>
+          </td>
+          <td class="py-3 px-4">
+            <select onchange="updateTxCategory('${t.id}', this.value)" class="bg-slate-900 border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
+              ${catOptions(t.category)}
+            </select>
+          </td>
+          <td class="py-3 px-4 text-right font-bold whitespace-nowrap ${t.amount >= 0 ? 'text-emerald-400' : 'text-white'}">${fmtEUR(t.amount)}</td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="deleteTx('${t.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </td>
+        </tr>`).join('') : `<tr><td colspan="6" class="py-10 text-center text-slate-500 text-sm">Keine Buchungen gefunden.</td></tr>`;
+
+      const mob = document.getElementById('tx-mobile-list');
+      mob.innerHTML = list.length ? list.map(t => `
+        <div class="glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-white text-sm">${esc(t.recipient)}</div>
+              <div class="text-xs text-slate-400">${esc(t.date)} · ${esc(t.source || 'Manuell')}</div>
+              ${t.purpose ? `<div class="text-xs text-slate-500 mt-0.5">${esc(t.purpose)}</div>` : ''}
             </div>
-            <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
-              <select onchange="setTxCat('${t.id}', this.value)" class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">${opts}</select>
-              <button onclick="delTx('${t.id}')" class="p-1.5 text-slate-400 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-            </div>
-          </div>`;
-      });
+            <div class="font-extrabold text-sm whitespace-nowrap ${t.amount >= 0 ? 'text-emerald-400' : 'text-white'}">${fmtEUR(t.amount)}</div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/70">
+            <select onchange="updateTxCategory('${t.id}', this.value)" class="flex-1 bg-slate-900 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+              ${catOptions(t.category)}
+            </select>
+            <button onclick="deleteTx('${t.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>`).join('') : `<div class="glass-card rounded-2xl p-8 text-center text-slate-500 text-sm">Keine Buchungen gefunden.</div>`;
 
-      document.getElementById('tx-table-body').innerHTML = tHtml || '<tr><td colspan="6" class="p-8 text-center text-slate-400">Keine Buchungen gefunden.</td></tr>';
-      document.getElementById('tx-mobile-list').innerHTML = mHtml || '<div class="glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">Keine Buchungen gefunden.</div>';
       lucide.createIcons();
     }
 
-    function setTxCat(id, cat) {
+    function updateTxCategory(id, newCat) {
       const tx = state.transactions.find(t => t.id === id);
-      if (tx) { tx.manualCategory = cat; saveState(); renderCurrentView(); showToast(`Kategorie: ${cat}`); }
-    }
-    function delTx(id) {
-      openConfirm('Buchung löschen?', 'Diese Transaktion wird dauerhaft entfernt.', () => {
-        state.transactions = state.transactions.filter(t => t.id !== id);
-        saveState(); renderCurrentView(); showToast('Gelöscht', 'info');
-      });
+      if (tx) { tx.category = newCat; saveState(); showToast('Kategorie aktualisiert'); }
     }
 
-    // Manual Tx Modal
+    function deleteTx(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState();
+      renderTransactions();
+      showToast('Buchung gelöscht', 'info');
+    }
+
     function openAddTxModal() {
       document.getElementById('m-tx-date').value = new Date().toISOString().slice(0, 10);
       document.getElementById('m-tx-amount').value = '';
       document.getElementById('m-tx-recipient').value = '';
       document.getElementById('m-tx-purpose').value = '';
-      document.getElementById('m-tx-cat').innerHTML = `<option value="">Automatisch</option>` + ALL_CATS.map(c => `<option value="${c}">${c}</option>`).join('');
       setManualTxType('expense');
       document.getElementById('modal-tx').classList.remove('hidden');
+      lucide.createIcons();
     }
-    function setManualTxType(t) {
-      manualTxType = t;
-      document.getElementById('m-tx-exp').className = t === 'expense' ? 'py-2 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300' : 'py-2 rounded-lg text-xs font-semibold text-slate-400';
-      document.getElementById('m-tx-inc').className = t === 'income' ? 'py-2 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300' : 'py-2 rounded-lg text-xs font-semibold text-slate-400';
+
+    function setManualTxType(type) {
+      manualTxType = type;
+      document.getElementById('m-tx-exp').className = type === 'expense' ? 'py-2 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300' : 'py-2 rounded-lg text-xs font-semibold text-slate-400';
+      document.getElementById('m-tx-inc').className = type === 'income' ? 'py-2 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300' : 'py-2 rounded-lg text-xs font-semibold text-slate-400';
     }
+
     function saveManualTx(e) {
       e.preventDefault();
-      const amt = parseFloat(document.getElementById('m-tx-amount').value);
-      if (isNaN(amt) || amt <= 0) return;
-      state.transactions.unshift({
+      const rawAmt = Math.abs(parseFloat(document.getElementById('m-tx-amount').value) || 0);
+      const tx = {
         id: 'tx_' + Date.now(),
         date: document.getElementById('m-tx-date').value,
         source: document.getElementById('m-tx-source').value,
         recipient: document.getElementById('m-tx-recipient').value.trim(),
         purpose: document.getElementById('m-tx-purpose').value.trim(),
-        amount: manualTxType === 'expense' ? -Math.abs(amt) : Math.abs(amt),
-        manualCategory: document.getElementById('m-tx-cat').value || null
-      });
-      saveState(); closeModal('modal-tx'); renderCurrentView(); showToast('Buchung gespeichert');
+        amount: manualTxType === 'expense' ? -rawAmt : rawAmt,
+        category: document.getElementById('m-tx-cat').value
+      };
+      state.transactions.push(tx);
+      saveState();
+      closeModal('modal-tx');
+      renderCurrentView();
+      showToast('Buchung gespeichert!');
     }
 
     // =========================================================
-    // 3. CSV IMPORT (VOLKSBANK & PAYPAL)
+    // 3. CSV IMPORT (VOLKSBANK, PAYPAL, TRADE REPUBLIC)
     // =========================================================
     function setImportMode(mode) {
       importMode = mode;
-      updateImportUI();
+      cancelImportPreview();
+      const tabs = {
+        volksbank: { id: 'imp-tab-vb', active: 'bg-blue-500/20 text-blue-300 border border-blue-500/30', title: 'Volksbank CSV-Datei hier ablegen', desc: 'Erkennt Buchungstag/Datum, Empfänger, Verwendungszweck & Betrag automatisch mit Duplikat-Schutz.' },
+        paypal: { id: 'imp-tab-pp', active: 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30', title: 'PayPal CSV-Datei hier ablegen', desc: 'Erkennt PayPal-Aktivitäten und filtert Bankeinzüge auf Wunsch automatisch heraus.' },
+        traderepublic: { id: 'imp-tab-tr', active: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30', title: 'Trade Republic CSV-Datei hier ablegen', desc: 'Aggregiert Käufe, Sparpläne & Verkäufe pro Wertpapier/ISIN direkt für dein Portfolio.' }
+      };
+      Object.entries(tabs).forEach(([k, cfg]) => {
+        const el = document.getElementById(cfg.id);
+        el.className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-all ${k === mode ? 'font-bold ' + cfg.active : 'font-semibold text-slate-400 hover:text-white'}`;
+      });
+      document.getElementById('dropzone-title').textContent = tabs[mode].title;
+      document.getElementById('dropzone-desc').textContent = tabs[mode].desc;
+      document.getElementById('pp-protection-box').classList.toggle('hidden', mode !== 'paypal');
+      document.getElementById('tr-options-box').classList.toggle('hidden', mode !== 'traderepublic');
     }
-    function updateImportUI() {
-      const isVB = importMode === 'volksbank';
-      document.getElementById('imp-tab-vb').className = isVB ? 'py-2.5 px-4 rounded-xl text-sm font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30' : 'py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-400';
-      document.getElementById('imp-tab-pp').className = !isVB ? 'py-2.5 px-4 rounded-xl text-sm font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-400';
-      document.getElementById('pp-protection-box').classList.toggle('hidden', isVB);
-      document.getElementById('dropzone-title').textContent = isVB ? 'Volksbank CSV-Datei hier ablegen' : 'PayPal Aktivitäten-CSV hier ablegen';
-      document.getElementById('dropzone-desc').textContent = isVB
-        ? 'Unterstützt das 19-Spalten VR-Banking CSV-Format (Semikolon-getrennt).'
-        : 'Unterstützt deutsche PayPal-CSVs (Komma- oder Semikolon-getrennt, Spalten Datum, Name, Typ, Brutto/Netto).';
 
-      const hasVbPayPal = state.transactions.some(t => t.source === 'Volksbank' && `${t.recipient} ${t.purpose}`.toLowerCase().includes('paypal'));
-      document.getElementById('pp-vb-notice').classList.toggle('hidden', isVB || !hasVbPayPal);
-    }
-
-    function parseCSVLine(line, delim) {
-      const res = []; let cur = '', q = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
-        else if (ch === delim && !q) { res.push(cur.trim()); cur = ''; }
-        else cur += ch;
+    function parseGermanNumber(val) {
+      if (val === undefined || val === null) return 0;
+      let s = String(val).replace(/[€$£\s]/g, '').trim();
+      if (!s) return 0;
+      if (s.includes(',') && s.includes('.')) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
+        else s = s.replace(/,/g, '');
+      } else if (s.includes(',')) {
+        s = s.replace(',', '.');
       }
-      res.push(cur.trim());
-      return res;
+      const n = parseFloat(s);
+      return isNaN(n) ? 0 : n;
     }
-    function parseDEAmount(s) {
-      if (!s) return NaN;
-      return parseFloat(s.trim().replace(/\s|€/g, '').replace(/\./g, '').replace(',', '.'));
+
+    function normalizeDate(val) {
+      if (!val) return new Date().toISOString().slice(0, 10);
+      const s = String(val).trim().split(' ')[0].split('T')[0];
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/);
+      if (m) {
+        const y = m[3].length === 2 ? '20' + m[3] : m[3];
+        return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      }
+      const m2 = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+      if (m2) {
+        const y = m2[3].length === 2 ? '20' + m2[3] : m2[3];
+        return `${y}-${m2[1].padStart(2, '0')}-${m2[2].padStart(2, '0')}`;
+      }
+      return new Date().toISOString().slice(0, 10);
     }
-    function parseDEDate(s) {
-      const m = (s || '').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/);
-      if (m) return `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-      return /^\d{4}-\d{2}-\d{2}$/.test((s || '').trim()) ? s.trim() : null;
+
+    function parseCSVLines(text) {
+      const clean = text.replace(/^\uFEFF/, '');
+      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return { headers: [], rows: [] };
+
+      // Detect delimiter (; or ,)
+      let headerIdx = 0;
+      for (let i = 0; i < Math.min(10, lines.length); i++) {
+        if (/datum|date|buchungstag|betrag|amount|isin|name|typ|type/i.test(lines[i])) {
+          headerIdx = i; break;
+        }
+      }
+      const sample = lines[headerIdx];
+      const sep = (sample.match(/;/g) || []).length >= (sample.match(/,/g) || []).length ? ';' : ',';
+
+      const splitLine = (line) => {
+        const out = [];
+        let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') { inQ = !inQ; }
+          else if (ch === sep && !inQ) { out.push(cur.trim()); cur = ''; }
+          else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+
+      const headers = splitLine(lines[headerIdx]).map(h => h.replace(/^"|"$/g, '').trim());
+      const rows = [];
+      for (let i = headerIdx + 1; i < lines.length; i++) {
+        const cols = splitLine(lines[i]);
+        if (cols.length >= 2) rows.push(cols);
+      }
+      return { headers, rows };
     }
-    function fp(t) { return `${t.date}|${Number(t.amount).toFixed(2)}|${(t.recipient || '').toLowerCase().trim()}`; }
+
+    function findCol(headers, patterns) {
+      for (const p of patterns) {
+        const idx = headers.findIndex(h => p.test(h.toLowerCase()));
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
 
     function handleCSVFile(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      processCSV(file);
+      const f = e.target.files?.[0];
+      if (f) processCSV(f);
       e.target.value = '';
     }
 
     function processCSV(file) {
       const reader = new FileReader();
       reader.onload = ev => {
-        let text = ev.target.result || '';
-        if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
-        const lines = text.split(/\r?\n/).filter(l => l.trim());
-        if (lines.length < 2) return showToast('Leere CSV-Datei', 'error');
+        const { headers, rows } = parseCSVLines(ev.target.result);
+        if (!headers.length || !rows.length) return showToast('CSV konnte nicht gelesen werden', 'error');
 
-        const existing = new Set(state.transactions.map(fp));
-        pendingImportRows = [];
-        let dupes = 0, ignoredPP = 0;
-
-        if (importMode === 'volksbank') {
-          let hIdx = lines.findIndex(l => l.toLowerCase().includes('buchungstag') && l.toLowerCase().includes('betrag'));
-          if (hIdx === -1) hIdx = 0;
-          const h = parseCSVLine(lines[hIdx], ';').map(x => x.toLowerCase());
-          const iDate = h.findIndex(x => x.includes('buchungstag')) !== -1 ? h.findIndex(x => x.includes('buchungstag')) : 4;
-          const iRec = h.findIndex(x => x.includes('name zahlungsbeteiligter') || x.includes('empfänger')) !== -1 ? h.findIndex(x => x.includes('name zahlungsbeteiligter') || x.includes('empfänger')) : 6;
-          const iPur = h.findIndex(x => x.includes('verwendungszweck')) !== -1 ? h.findIndex(x => x.includes('verwendungszweck')) : 10;
-          const iAmt = h.findIndex(x => x === 'betrag' || x.includes('betrag')) !== -1 ? h.findIndex(x => x === 'betrag' || x.includes('betrag')) : 11;
-
-          for (let i = hIdx + 1; i < lines.length; i++) {
-            const c = parseCSVLine(lines[i], ';');
-            const date = parseDEDate(c[iDate]), amount = parseDEAmount(c[iAmt]);
-            if (!date || isNaN(amount)) continue;
-            const row = { id: 'vb_' + Date.now() + '_' + i, date, source: 'Volksbank', recipient: c[iRec] || 'Unbekannt', purpose: c[iPur] || '', amount, manualCategory: null };
-            if (existing.has(fp(row))) dupes++;
-            else { existing.add(fp(row)); pendingImportRows.push(row); }
-          }
+        if (importMode === 'traderepublic') {
+          parseTradeRepublicCSV(headers, rows);
         } else {
-          // PayPal CSV
-          const delim = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ';' : ',';
-          const h = parseCSVLine(lines[0], delim).map(x => x.toLowerCase());
-          const iDate = h.findIndex(x => x.includes('datum'));
-          const iName = h.findIndex(x => x === 'name' || x.includes('name'));
-          const iType = h.findIndex(x => x === 'typ' || x.includes('typ'));
-          const iAmt = h.findIndex(x => x === 'netto') !== -1 ? h.findIndex(x => x === 'netto') : h.findIndex(x => x === 'brutto');
-          const iItem = h.findIndex(x => x.includes('artikelbezeichnung') || x.includes('notiz') || x.includes('betreff'));
-          const ignoreFunding = document.getElementById('pp-ignore-funding').checked;
-          const ignoreTerms = ['bankgutschrift auf paypal-konto', 'allgemeine abbuchung', 'einzahlung', 'abbuchung von bankkonto'];
-
-          for (let i = 1; i < lines.length; i++) {
-            const c = parseCSVLine(lines[i], delim);
-            const date = parseDEDate(c[iDate]), amount = parseDEAmount(c[iAmt]);
-            if (!date || isNaN(amount)) continue;
-            const typeStr = (c[iType] || '').toLowerCase();
-            if (ignoreFunding && ignoreTerms.some(t => typeStr.includes(t))) { ignoredPP++; continue; }
-            const row = { id: 'pp_' + Date.now() + '_' + i, date, source: 'PayPal', recipient: c[iName] || c[iType] || 'PayPal', purpose: c[iItem] || c[iType] || '', amount, manualCategory: null };
-            if (existing.has(fp(row))) dupes++;
-            else { existing.add(fp(row)); pendingImportRows.push(row); }
-          }
+          parseBankOrPayPalCSV(headers, rows);
         }
-
-        // Show Preview
-        document.getElementById('import-preview-stats').textContent =
-          `${pendingImportRows.length} neue Buchungen bereit · ${dupes} Duplikate übersprungen` + (ignoredPP ? ` · ${ignoredPP} Bank-Gegenbuchungen ignoriert` : '');
-        document.getElementById('import-preview-tbody').innerHTML = pendingImportRows.slice(0, 50).map(r => `
-          <tr>
-            <td class="py-2 px-3 text-slate-400">${fmtDate(r.date)}</td>
-            <td class="py-2 px-3 text-white font-medium">${esc(r.recipient)}</td>
-            <td class="py-2 px-3 text-cyan-300">${getAutoCategory(r)}</td>
-            <td class="py-2 px-3 text-right font-bold ${r.amount >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtEur(r.amount)}</td>
-          </tr>`).join('') || '<tr><td colspan="4" class="p-4 text-center text-slate-400">Keine neuen Buchungen gefunden.</td></tr>';
-        document.getElementById('import-preview-box').classList.remove('hidden');
       };
       reader.readAsText(file, 'UTF-8');
     }
 
+    function parseBankOrPayPalCSV(headers, rows) {
+      const isPP = importMode === 'paypal';
+      const ignoreFunding = isPP && document.getElementById('pp-ignore-funding').checked;
+
+      const idxDate = findCol(headers, [/buchungstag/, /datum/, /date/]);
+      const idxRec = findCol(headers, [/name zahlungsbeteiligter/, /empf/, /name/, /auftraggeber/]);
+      const idxPurp = findCol(headers, [/verwendungszweck/, /artikelbezeichnung/, /beschreibung/, /typ/, /type/, /subject/]);
+      const idxAmt = findCol(headers, [/betrag/, /netto/, /brutto/, /amount/, /gross/]);
+      const idxType = findCol(headers, [/^typ$/, /^type$/]);
+
+      if (idxAmt === -1) return showToast('Betrags-Spalte nicht gefunden', 'error');
+
+      const existingKeys = new Set(state.transactions.map(t => `${t.date}|${t.amount.toFixed(2)}|${(t.recipient || '').toLowerCase()}`));
+      pendingImportRows = [];
+      let skippedDup = 0, skippedFunding = 0;
+
+      for (const r of rows) {
+        const amt = parseGermanNumber(r[idxAmt]);
+        if (amt === 0) continue;
+        const date = normalizeDate(idxDate !== -1 ? r[idxDate] : '');
+        const rec = (idxRec !== -1 ? r[idxRec] : '') || (isPP ? 'PayPal' : 'Unbekannt');
+        const purp = idxPurp !== -1 ? r[idxPurp] : '';
+        const typeStr = idxType !== -1 ? r[idxType] : '';
+
+        if (ignoreFunding && /bankgutschrift|allgemeine abbuchung|einzahlung|bank deposit|general withdrawal|abbuchung vom bankkonto/i.test(`${typeStr} ${purp} ${rec}`)) {
+          skippedFunding++;
+          continue;
+        }
+
+        const key = `${date}|${amt.toFixed(2)}|${rec.toLowerCase()}`;
+        if (existingKeys.has(key)) { skippedDup++; continue; }
+        existingKeys.add(key);
+
+        pendingImportRows.push({
+          id: 'imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          date,
+          source: isPP ? 'PayPal' : 'Volksbank',
+          recipient: rec,
+          purpose: purp,
+          amount: amt,
+          category: categorizeText(rec, purp, amt)
+        });
+      }
+
+      document.getElementById('tr-preview-box').classList.add('hidden');
+      document.getElementById('import-preview-box').classList.remove('hidden');
+      document.getElementById('import-preview-stats').textContent =
+        `${pendingImportRows.length} neue Buchungen bereit · ${skippedDup} Duplikate übersprungen` + (skippedFunding ? ` · ${skippedFunding} Bankeinzüge gefiltert` : '');
+
+      document.getElementById('import-preview-tbody').innerHTML = pendingImportRows.slice(0, 100).map(r => `
+        <tr>
+          <td class="py-2 px-3 text-slate-400">${esc(r.date)}</td>
+          <td class="py-2 px-3 text-white font-medium">${esc(r.recipient)}</td>
+          <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${esc(r.category)}</span></td>
+          <td class="py-2 px-3 text-right font-bold ${r.amount >= 0 ? 'text-emerald-400' : 'text-white'}">${fmtEUR(r.amount)}</td>
+        </tr>`).join('') || `<tr><td colspan="4" class="py-6 text-center text-slate-500">Keine neuen Buchungen gefunden.</td></tr>`;
+    }
+
+    function parseTradeRepublicCSV(headers, rows) {
+      const idxDate = findCol(headers, [/datum/, /date/, /zeit/]);
+      const idxType = findCol(headers, [/typ/, /type/, /art/, /transaktion/]);
+      const idxName = findCol(headers, [/titel/, /asset/, /wertpapier/, /name/, /beschreibung/, /title/]);
+      const idxIsin = findCol(headers, [/isin/, /wkn/, /ticker/]);
+      const idxShares = findCol(headers, [/anteile/, /shares/, /quantity/, /stück/, /anzahl/]);
+      const idxPrice = findCol(headers, [/kurs/, /price/, /ausführungskurs/]);
+      const idxAmt = findCol(headers, [/betrag/, /amount/, /gesamt/, /value/, /netto/]);
+
+      const agg = {}; // key: ISIN or Name
+      const extraTxs = [];
+      const addIncome = document.getElementById('tr-opt-income').checked;
+      const addSavings = document.getElementById('tr-opt-savings').checked;
+
+      for (const r of rows) {
+        const date = normalizeDate(idxDate !== -1 ? r[idxDate] : '');
+        const typeRaw = (idxType !== -1 ? r[idxType] : '').toLowerCase();
+        const name = (idxName !== -1 ? r[idxName] : '').trim();
+        const isin = (idxIsin !== -1 ? r[idxIsin] : '').trim();
+        const shares = Math.abs(parseGermanNumber(idxShares !== -1 ? r[idxShares] : 0));
+        const price = Math.abs(parseGermanNumber(idxPrice !== -1 ? r[idxPrice] : 0));
+        const amt = parseGermanNumber(idxAmt !== -1 ? r[idxAmt] : 0);
+        const absAmt = Math.abs(amt);
+
+        const isBuy = /kauf|buy|sparplan|savings|execution|ausführung/i.test(typeRaw);
+        const isSell = /verkauf|sell/i.test(typeRaw);
+        const isDiv = /dividende|dividend|zins|interest|ausschüttung/i.test(typeRaw);
+        const isSavingsPlan = /sparplan|savings/i.test(typeRaw);
+
+        if ((isBuy || isSell) && (isin || name)) {
+          const key = (isin || name).toUpperCase();
+          if (!agg[key]) {
+            agg[key] = { name: name || isin, ticker: isin || name, deltaShares: 0, totalBuyCost: 0, totalBuyShares: 0, lastPrice: price };
+          }
+          const effShares = shares > 0 ? shares : (price > 0 ? absAmt / price : 0);
+          const effCost = absAmt > 0 ? absAmt : (effShares * price);
+
+          if (isBuy) {
+            agg[key].deltaShares += effShares;
+            agg[key].totalBuyShares += effShares;
+            agg[key].totalBuyCost += effCost;
+            if (price > 0) agg[key].lastPrice = price;
+            else if (effShares > 0) agg[key].lastPrice = effCost / effShares;
+
+            if (isSavingsPlan && addSavings && effCost > 0) {
+              extraTxs.push({
+                id: 'tr_sp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                date, source: 'Trade Republic', recipient: name || isin, purpose: 'TR Sparplan', amount: -effCost, category: 'Sparen'
+              });
+            }
+          } else if (isSell) {
+            agg[key].deltaShares -= effShares;
+            if (price > 0) agg[key].lastPrice = price;
+          }
+        } else if (isDiv && addIncome && absAmt > 0) {
+          extraTxs.push({
+            id: 'tr_div_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            date, source: 'Trade Republic', recipient: name || 'Trade Republic', purpose: typeRaw.includes('zins') || typeRaw.includes('interest') ? 'Zinsen' : 'Dividende', amount: absAmt, category: 'Sonstige Einnahmen'
+          });
+        }
+      }
+
+      const positions = Object.values(agg).filter(p => Math.abs(p.deltaShares) > 0.00001);
+      pendingTRPreview = { positions, extraTxs };
+
+      document.getElementById('import-preview-box').classList.add('hidden');
+      document.getElementById('tr-preview-box').classList.remove('hidden');
+      document.getElementById('tr-preview-stats').textContent = `${positions.length} Wertpapier-Position(en) erkannt`;
+
+      document.getElementById('tr-preview-tbody').innerHTML = positions.map(p => {
+        const exists = state.portfolio.some(ep => ep.ticker.toLowerCase() === p.ticker.toLowerCase() || ep.name.toLowerCase() === p.name.toLowerCase());
+        const avgBuy = p.totalBuyShares > 0 ? p.totalBuyCost / p.totalBuyShares : p.lastPrice;
+        return `
+          <tr>
+            <td class="py-2 px-3">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${exists ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                ${exists ? 'Aktualisiert' : 'Neu'}
+              </span>
+            </td>
+            <td class="py-2 px-3">
+              <div class="font-semibold text-white">${esc(p.name)}</div>
+              <div class="text-[10px] text-slate-400">${esc(p.ticker)}</div>
+            </td>
+            <td class="py-2 px-3 text-right font-mono text-slate-200">${p.deltaShares >= 0 ? '+' : ''}${p.deltaShares.toFixed(4)}</td>
+            <td class="py-2 px-3 text-right text-slate-300">${fmtEUR(avgBuy)}</td>
+            <td class="py-2 px-3 text-right font-bold text-emerald-400">${fmtEUR(p.totalBuyCost)}</td>
+          </tr>`;
+      }).join('') || `<tr><td colspan="5" class="py-6 text-center text-slate-500">Keine Käufe/Verkäufe in der CSV erkannt.</td></tr>`;
+
+      const noteEl = document.getElementById('tr-preview-tx-note');
+      if (extraTxs.length) {
+        noteEl.classList.remove('hidden');
+        noteEl.textContent = `Zusätzlich werden ${extraTxs.length} Buchung(en) (Dividenden/Zinsen/Sparpläne) in deine Transaktionen übernommen.`;
+      } else {
+        noteEl.classList.add('hidden');
+      }
+    }
+
     function cancelImportPreview() {
       pendingImportRows = [];
+      pendingTRPreview = null;
       document.getElementById('import-preview-box').classList.add('hidden');
+      document.getElementById('tr-preview-box').classList.add('hidden');
     }
+
     function confirmImportPreview() {
       if (!pendingImportRows.length) return cancelImportPreview();
-      state.transactions = [...pendingImportRows, ...state.transactions];
+      state.transactions.push(...pendingImportRows);
+      const count = pendingImportRows.length;
       saveState();
-      const cnt = pendingImportRows.length;
       cancelImportPreview();
-      showToast(`${cnt} Buchungen importiert!`);
-      switchView('dashboard');
+      showToast(`${count} Buchungen erfolgreich importiert!`);
+      switchView('transactions');
+    }
+
+    function confirmTRImport() {
+      if (!pendingTRPreview) return cancelImportPreview();
+      let updated = 0, created = 0;
+
+      for (const p of pendingTRPreview.positions) {
+        const existing = state.portfolio.find(ep => ep.ticker.toLowerCase() === p.ticker.toLowerCase() || ep.name.toLowerCase() === p.name.toLowerCase());
+        const avgBuy = p.totalBuyShares > 0 ? p.totalBuyCost / p.totalBuyShares : p.lastPrice;
+        if (existing) {
+          const oldCost = existing.shares * existing.buyPrice;
+          const newShares = Math.max(0, existing.shares + p.deltaShares);
+          existing.buyPrice = newShares > 0 ? (oldCost + p.totalBuyCost) / (existing.shares + p.totalBuyShares || newShares) : existing.buyPrice;
+          existing.shares = Number(newShares.toFixed(4));
+          if (p.lastPrice > 0) existing.currentPrice = p.lastPrice;
+          updated++;
+        } else if (p.deltaShares > 0) {
+          const assetClass = /etf|msci|ftse|s&p|stoxx|ishares|vanguard|xtrackers/i.test(p.name) ? 'ETF'
+            : /bitcoin|ethereum|btc|eth|crypto|solana/i.test(p.name) ? 'Krypto' : 'Aktie';
+          state.portfolio.push({
+            id: 'pf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name: p.name,
+            ticker: p.ticker,
+            assetClass,
+            shares: Number(p.deltaShares.toFixed(4)),
+            buyPrice: Number(avgBuy.toFixed(2)),
+            currentPrice: Number((p.lastPrice || avgBuy).toFixed(2)),
+            sparplan: 0
+          });
+          created++;
+        }
+      }
+
+      if (pendingTRPreview.extraTxs.length) {
+        state.transactions.push(...pendingTRPreview.extraTxs);
+      }
+
+      saveState();
+      cancelImportPreview();
+      showToast(`Portfolio aktualisiert: ${created} neu, ${updated} aktualisiert!`);
+      switchView('portfolio');
     }
 
     // =========================================================
     // 4. PORTFOLIO (TRADE REPUBLIC)
     // =========================================================
+    function getPortfolioTotals() {
+      let val = 0, cost = 0, sparplan = 0;
+      for (const p of state.portfolio) {
+        val += (Number(p.shares) || 0) * (Number(p.currentPrice) || 0);
+        cost += (Number(p.shares) || 0) * (Number(p.buyPrice) || 0);
+        sparplan += Number(p.sparplan) || 0;
+      }
+      const ret = val - cost;
+      const retPct = cost > 0 ? (ret / cost) * 100 : 0;
+      return { val, cost, ret, retPct, sparplan };
+    }
+
     function setPfChartMode(mode) {
       state.pfChartMode = mode;
       saveState();
@@ -1513,73 +1821,75 @@
 
     function renderPortfolio() {
       const t = getPortfolioTotals();
-      document.getElementById('pf-total-value').textContent = fmtEur(t.totalVal);
-      document.getElementById('pf-total-cost').textContent = fmtEur(t.totalCost);
-      const rEl = document.getElementById('pf-total-return');
-      const rpEl = document.getElementById('pf-total-return-pct');
-      rEl.textContent = `${t.retEur >= 0 ? '+' : ''}${fmtEur(t.retEur)}`;
-      rpEl.textContent = `${t.retPct >= 0 ? '+' : ''}${fmtPct(t.retPct)}`;
-      rEl.className = `text-2xl font-extrabold mt-2 ${t.retEur >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      rpEl.className = `text-xs font-semibold mt-1 ${t.retEur >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      document.getElementById('pf-total-sparplan').textContent = fmtEur(t.totalSparplan);
+      document.getElementById('pf-total-value').textContent = fmtEUR(t.val);
+      document.getElementById('pf-total-cost').textContent = fmtEUR(t.cost);
+      const retEl = document.getElementById('pf-total-return');
+      const pctEl = document.getElementById('pf-total-return-pct');
+      retEl.textContent = (t.ret >= 0 ? '+' : '') + fmtEUR(t.ret);
+      pctEl.textContent = (t.retPct >= 0 ? '+' : '') + fmtPct(t.retPct);
+      retEl.className = `text-2xl font-extrabold mt-2 ${t.ret >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      pctEl.className = `text-xs font-semibold mt-1 ${t.ret >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('pf-total-sparplan').textContent = fmtEUR(t.sparplan);
 
-      document.getElementById('pf-chart-btn-pos').className = state.pfChartMode === 'position' ? 'px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-white' : 'px-2.5 py-1 rounded-md font-medium text-slate-400';
-      document.getElementById('pf-chart-btn-cls').className = state.pfChartMode === 'class' ? 'px-2.5 py-1 rounded-md font-semibold bg-slate-800 text-white' : 'px-2.5 py-1 rounded-md font-medium text-slate-400';
-
-      let html = '';
-      state.portfolio.forEach(p => {
+      const list = document.getElementById('pf-positions-list');
+      list.innerHTML = state.portfolio.length ? state.portfolio.map(p => {
         const val = p.shares * p.currentPrice;
         const cost = p.shares * p.buyPrice;
-        const diff = val - cost;
-        const pct = cost > 0 ? (diff / cost) * 100 : 0;
-        const pos = diff >= 0;
-        html += `
+        const gain = val - cost;
+        const gainPct = cost > 0 ? (gain / cost) * 100 : 0;
+        return `
           <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0">
+            <div>
               <div class="flex items-center gap-2">
-                <span class="font-bold text-white truncate">${esc(p.name)}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-500/15 text-indigo-300">${esc(p.assetClass)}</span>
+                <span class="font-bold text-white text-sm">${esc(p.name)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-500/20 text-indigo-300">${esc(p.assetClass)}</span>
               </div>
-              <div class="text-xs text-slate-400 mt-1">
-                ${esc(p.ticker)} · ${p.shares} Stk. · Ø ${fmtEur(p.buyPrice)} → Akt. ${fmtEur(p.currentPrice)}
-                ${p.sparplan > 0 ? ` · <span class="text-cyan-300">Sparplan ${fmtEur(p.sparplan)}/M</span>` : ''}
-              </div>
+              <div class="text-xs text-slate-400 mt-0.5">${esc(p.ticker)} · ${p.shares} Stk. · Ø ${fmtEUR(p.buyPrice)} → Akt. ${fmtEUR(p.currentPrice)}</div>
+              ${p.sparplan > 0 ? `<div class="text-[11px] text-emerald-400 mt-0.5">Sparplan: ${fmtEUR(p.sparplan)} / Monat</div>` : ''}
             </div>
-            <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-              <div class="text-right">
-                <div class="font-extrabold text-white">${fmtEur(val)}</div>
-                <div class="text-xs font-semibold ${pos ? 'text-emerald-400' : 'text-rose-400'}">${pos ? '+' : ''}${fmtEur(diff)} (${pos ? '+' : ''}${fmtPct(pct)})</div>
+            <div class="flex items-center justify-between sm:justify-end gap-4">
+              <div class="text-left sm:text-right">
+                <div class="font-extrabold text-white text-sm">${fmtEUR(val)}</div>
+                <div class="text-xs font-semibold ${gain >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${gain >= 0 ? '+' : ''}${fmtEUR(gain)} (${gainPct >= 0 ? '+' : ''}${fmtPct(gainPct)})</div>
               </div>
-              <div class="flex gap-1">
-                <button onclick="openPositionModal('${p.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300" title="Bearbeiten / Kurs aktualisieren"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <div class="flex items-center gap-1">
+                <button onclick="openPositionModal('${p.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300" title="Bearbeiten"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                 <button onclick="deletePosition('${p.id}')" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400" title="Löschen"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
               </div>
             </div>
           </div>`;
-      });
-      document.getElementById('pf-positions-list').innerHTML = html || '<div class="p-6 text-center text-slate-400 text-sm">Noch keine Positionen angelegt.</div>';
+      }).join('') : `<div class="text-center py-8 text-slate-500 text-sm">Noch keine Positionen vorhanden.</div>`;
 
-      // Portfolio Pie Chart
+      // Chart Mode Buttons
+      const isPos = state.pfChartMode !== 'class';
+      document.getElementById('pf-chart-btn-pos').className = `px-2.5 py-1 rounded-md ${isPos ? 'font-semibold bg-slate-800 text-white' : 'font-medium text-slate-400'}`;
+      document.getElementById('pf-chart-btn-cls').className = `px-2.5 py-1 rounded-md ${!isPos ? 'font-semibold bg-slate-800 text-white' : 'font-medium text-slate-400'}`;
+
       const map = {};
       state.portfolio.forEach(p => {
-        const key = state.pfChartMode === 'position' ? p.name : p.assetClass;
-        map[key] = (map[key] || 0) + (p.shares * p.currentPrice);
+        const k = isPos ? p.name : p.assetClass;
+        map[k] = (map[k] || 0) + (p.shares * p.currentPrice);
       });
-      const labels = Object.keys(map), data = Object.values(map);
-      const palette = ['#34D399', '#6366F1', '#38BDF8', '#FBBF24', '#FB7185', '#A78BFA', '#2DD4BF'];
+      const labels = Object.keys(map);
+      const data = Object.values(map);
+      const palette = ['#34D399', '#6366F1', '#FBBF24', '#38BDF8', '#FB7185', '#A78BFA', '#2DD4BF'];
 
-      destroyChart('pfPie');
-      charts.pfPie = new Chart(document.getElementById('chart-pf-pie'), {
+      if (chartPfPie) chartPfPie.destroy();
+      chartPfPie = new Chart(document.getElementById('chart-pf-pie'), {
         type: 'doughnut',
-        data: { labels, datasets: [{ data, backgroundColor: palette, borderColor: '#020617', borderWidth: 2 }] },
+        data: {
+          labels: labels.length ? labels : ['Leer'],
+          datasets: [{ data: data.length ? data : [1], backgroundColor: labels.length ? palette : ['#1e293b'], borderWidth: 0 }]
+        },
         options: {
-          responsive: true, maintainAspectRatio: false, cutout: '62%',
+          responsive: true, maintainAspectRatio: false, cutout: '65%',
           plugins: {
-            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
-            tooltip: { callbacks: { label: c => ` ${c.label}: ${fmtEur(c.raw)} (${((c.raw / data.reduce((a, b) => a + b, 0)) * 100).toFixed(1)}%)` } }
+            legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 10, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${fmtEUR(ctx.raw)}` } }
           }
         }
       });
+
       lucide.createIcons();
     }
 
@@ -1593,14 +1903,16 @@
       document.getElementById('m-pos-shares').value = p ? p.shares : '';
       document.getElementById('m-pos-buy').value = p ? p.buyPrice : '';
       document.getElementById('m-pos-price').value = p ? p.currentPrice : '';
-      document.getElementById('m-pos-sparplan').value = p ? p.sparplan : 0;
+      document.getElementById('m-pos-sparplan').value = p ? (p.sparplan || 0) : 0;
       document.getElementById('modal-pos').classList.remove('hidden');
+      lucide.createIcons();
     }
+
     function savePosition(e) {
       e.preventDefault();
       const id = document.getElementById('m-pos-id').value;
       const obj = {
-        id: id || 'p_' + Date.now(),
+        id: id || 'pf_' + Date.now(),
         name: document.getElementById('m-pos-name').value.trim(),
         ticker: document.getElementById('m-pos-ticker').value.trim(),
         assetClass: document.getElementById('m-pos-class').value,
@@ -1615,221 +1927,361 @@
       } else {
         state.portfolio.push(obj);
       }
-      saveState(); closeModal('modal-pos'); renderPortfolio(); showToast('Position gespeichert');
+      saveState();
+      closeModal('modal-pos');
+      renderPortfolio();
+      showToast('Position gespeichert!');
     }
+
     function deletePosition(id) {
-      openConfirm('Position löschen?', 'Soll diese Position aus dem Portfolio entfernt werden?', () => {
-        state.portfolio = state.portfolio.filter(p => p.id !== id);
-        saveState(); renderPortfolio(); showToast('Entfernt', 'info');
-      });
+      state.portfolio = state.portfolio.filter(p => p.id !== id);
+      saveState();
+      renderPortfolio();
+      showToast('Position gelöscht', 'info');
     }
 
     // =========================================================
-    // 5. NETWORTH (GESAMTVERMÖGEN)
+    // 5. NETWORTH
     // =========================================================
-    function computeNetworth() {
-      const pfVal = getPortfolioTotals().totalVal;
-      let cash = 0, invested = pfVal, debt = 0;
-      state.accounts.forEach(a => {
-        const b = Number(a.balance) || 0;
-        if (a.type === 'cash') cash += b;
-        else if (a.type === 'invested') invested += b;
-        else if (a.type === 'debt') debt += b;
-      });
-      return { pfVal, cash, invested, debt, total: cash + invested - debt };
+    function getNetworthBreakdown() {
+      const trVal = getPortfolioTotals().val;
+      let cash = 0, invested = trVal, debt = 0;
+      const items = [{ name: 'Trade Republic Portfolio', value: trVal, type: 'invested', locked: true }];
+
+      for (const a of state.accounts) {
+        const v = Number(a.balance) || 0;
+        if (a.type === 'cash') cash += v;
+        else if (a.type === 'invested') invested += v;
+        else if (a.type === 'debt') debt += v;
+        items.push({ ...a, value: v, locked: false });
+      }
+      return { total: cash + invested - debt, cash, invested, debt, items };
     }
 
     function renderNetworth() {
-      const nw = computeNetworth();
-      document.getElementById('nw-hero-total').textContent = fmtEur(nw.total);
-      document.getElementById('nw-cash-total').textContent = fmtEur(nw.cash);
-      document.getElementById('nw-invested-total').textContent = fmtEur(nw.invested);
-      document.getElementById('nw-debt-total').textContent = fmtEur(nw.debt);
+      const nw = getNetworthBreakdown();
+      document.getElementById('nw-hero-total').textContent = fmtEUR(nw.total);
+      document.getElementById('nw-cash-total').textContent = fmtEUR(nw.cash);
+      document.getElementById('nw-invested-total').textContent = fmtEUR(nw.invested);
+      document.getElementById('nw-debt-total').textContent = fmtEUR(nw.debt);
 
-      const lastSnap = state.networthHistory[state.networthHistory.length - 1];
+      const hist = state.networthHistory || [];
       const deltaEl = document.getElementById('nw-hero-delta');
-      if (lastSnap) {
-        const diff = nw.total - lastSnap.value;
-        const pct = lastSnap.value > 0 ? (diff / lastSnap.value) * 100 : 0;
-        deltaEl.textContent = `${diff >= 0 ? '+' : ''}${fmtEur(diff)} (${diff >= 0 ? '+' : ''}${fmtPct(pct)}) seit ${lastSnap.label}`;
+      if (hist.length > 0) {
+        const prev = hist[hist.length - 1].value;
+        const diff = nw.total - prev;
+        const pct = prev > 0 ? (diff / prev) * 100 : 0;
+        deltaEl.textContent = `${diff >= 0 ? '+' : ''}${fmtEUR(diff)} (${pct >= 0 ? '+' : ''}${fmtPct(pct)}) seit letztem Snapshot`;
         deltaEl.className = `inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${diff >= 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}`;
+      } else {
+        deltaEl.textContent = 'Noch kein Snapshot gespeichert';
       }
 
-      // Accounts List (TR Portfolio synced at top)
-      let aHtml = `
-        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-          <div>
-            <div class="font-bold text-sm text-white flex items-center gap-2">Trade Republic Portfolio <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Live Sync</span></div>
-            <div class="text-[11px] text-slate-400">Automatisch aus dem Portfolio-Reiter</div>
-          </div>
-          <div class="font-extrabold text-emerald-400">${fmtEur(nw.pfVal)}</div>
-        </div>`;
-
-      state.accounts.forEach(a => {
-        const badge = a.type === 'debt' ? '<span class="text-[10px] text-rose-400">Verbindlichkeit (−)</span>' : a.type === 'invested' ? '<span class="text-[10px] text-emerald-400">Investiert</span>' : '<span class="text-[10px] text-cyan-400">Liquide Mittel</span>';
-        aHtml += `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-            <div class="min-w-0">
-              <div class="font-semibold text-sm text-white truncate">${esc(a.name)}</div>
-              ${badge}
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <div class="relative w-32">
-                <input type="number" step="0.01" min="0" value="${a.balance}" onchange="updateAccountBalance('${a.id}', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-6 py-1.5 text-right text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
-                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-500">€</span>
+      const listEl = document.getElementById('nw-accounts-list');
+      listEl.innerHTML = nw.items.map(it => {
+        if (it.locked) {
+          return `
+            <div class="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-white text-sm flex items-center gap-2">
+                  ${esc(it.name)} <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">Auto-Sync</span>
+                </div>
+                <div class="text-xs text-slate-400">Automatisch aus deinem Portfolio berechnet</div>
               </div>
-              <button onclick="deleteAccount('${a.id}')" class="p-1.5 text-slate-500 hover:text-rose-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+              <div class="font-extrabold text-emerald-400 text-sm">${fmtEUR(it.value)}</div>
+            </div>`;
+        }
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-white text-sm">${esc(it.name)}</div>
+              <div class="text-[11px] text-slate-400">${it.type === 'cash' ? 'Liquide Mittel' : it.type === 'invested' ? 'Investiert' : 'Verbindlichkeit'}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="number" step="0.01" value="${it.value}" onchange="updateAccountBalance('${it.id}', this.value)" class="w-28 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-right text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50" />
+              <button onclick="deleteAccount('${it.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
           </div>`;
-      });
-      document.getElementById('nw-accounts-list').innerHTML = aHtml;
+      }).join('');
 
-      // Networth Pie Chart
-      const pLabels = ['Trade Republic Portfolio'], pData = [nw.pfVal];
-      state.accounts.filter(a => a.type !== 'debt' && a.balance > 0).forEach(a => { pLabels.push(a.name); pData.push(Number(a.balance)); });
-      const palette = ['#34D399', '#38BDF8', '#6366F1', '#2DD4BF', '#FBBF24', '#A78BFA'];
-
-      destroyChart('nwPie');
-      charts.nwPie = new Chart(document.getElementById('chart-nw-pie'), {
+      // Allocation Donut
+      const posItems = nw.items.filter(i => i.type !== 'debt' && i.value > 0);
+      const palette = ['#6366F1', '#34D399', '#FBBF24', '#38BDF8', '#FB7185', '#A78BFA'];
+      if (chartNwPie) chartNwPie.destroy();
+      chartNwPie = new Chart(document.getElementById('chart-nw-pie'), {
         type: 'doughnut',
-        data: { labels: pLabels, datasets: [{ data: pData, backgroundColor: palette, borderColor: '#020617', borderWidth: 2 }] },
+        data: {
+          labels: posItems.length ? posItems.map(i => i.name) : ['Leer'],
+          datasets: [{ data: posItems.length ? posItems.map(i => i.value) : [1], backgroundColor: posItems.length ? palette : ['#1e293b'], borderWidth: 0 }]
+        },
         options: {
-          responsive: true, maintainAspectRatio: false, cutout: '62%',
+          responsive: true, maintainAspectRatio: false, cutout: '65%',
           plugins: {
-            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } },
-            tooltip: { callbacks: { label: c => ` ${c.label}: ${fmtEur(c.raw)} (${((c.raw / pData.reduce((a, b) => a + b, 0)) * 100).toFixed(1)}%)` } }
+            legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 10, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${fmtEUR(ctx.raw)}` } }
           }
         }
       });
 
-      // Networth Line Chart
-      destroyChart('nwLine');
-      charts.nwLine = new Chart(document.getElementById('chart-nw-line'), {
+      // Line Chart
+      if (chartNwLine) chartNwLine.destroy();
+      chartNwLine = new Chart(document.getElementById('chart-nw-line'), {
         type: 'line',
         data: {
-          labels: state.networthHistory.map(h => h.label),
+          labels: hist.map(h => h.month),
           datasets: [{
-            label: 'Networth (€)',
-            data: state.networthHistory.map(h => h.value),
-            borderColor: '#6366F1',
-            backgroundColor: 'rgba(99, 102, 241, 0.15)',
-            fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#34D399'
+            label: 'Networth',
+            data: hist.map(h => h.value),
+            borderColor: '#34D399',
+            backgroundColor: 'rgba(52, 211, 153, 0.12)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 4,
+            pointBackgroundColor: '#34D399'
           }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(148,163,184,0.08)' } } },
-          plugins: { tooltip: { callbacks: { label: c => ` Networth: ${fmtEur(c.raw)}` } } }
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
+            y: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8', callback: v => v + ' €' } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` Networth: ${fmtEUR(ctx.raw)}` } }
+          }
         }
       });
+
       lucide.createIcons();
+    }
+
+    function openAddAccountModal() {
+      document.getElementById('m-acc-name').value = '';
+      document.getElementById('m-acc-val').value = '';
+      document.getElementById('modal-acc').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function saveNewAccount(e) {
+      e.preventDefault();
+      state.accounts.push({
+        id: 'acc_' + Date.now(),
+        name: document.getElementById('m-acc-name').value.trim(),
+        type: document.getElementById('m-acc-type').value,
+        balance: parseFloat(document.getElementById('m-acc-val').value) || 0
+      });
+      saveState();
+      closeModal('modal-acc');
+      renderNetworth();
+      showToast('Konto hinzugefügt!');
     }
 
     function updateAccountBalance(id, val) {
       const a = state.accounts.find(x => x.id === id);
       if (a) { a.balance = parseFloat(val) || 0; saveState(); renderNetworth(); }
     }
-    function openAddAccountModal() {
-      document.getElementById('m-acc-name').value = '';
-      document.getElementById('m-acc-val').value = '';
-      document.getElementById('modal-acc').classList.remove('hidden');
-    }
-    function saveNewAccount(e) {
-      e.preventDefault();
-      state.accounts.push({
-        id: 'a_' + Date.now(),
-        name: document.getElementById('m-acc-name').value.trim(),
-        type: document.getElementById('m-acc-type').value,
-        balance: parseFloat(document.getElementById('m-acc-val').value) || 0
-      });
-      saveState(); closeModal('modal-acc'); renderNetworth(); showToast('Konto hinzugefügt');
-    }
+
     function deleteAccount(id) {
-      state.accounts = state.accounts.filter(a => a.id !== id);
-      saveState(); renderNetworth(); showToast('Entfernt', 'info');
+      state.accounts = state.accounts.filter(x => x.id !== id);
+      saveState();
+      renderNetworth();
+      showToast('Konto entfernt', 'info');
     }
+
     function saveNetworthSnapshot() {
-      const nw = computeNetworth();
-      const now = new Date();
-      const label = `${MONTHS_SHORT[now.getMonth()]} ${String(now.getFullYear()).slice(2)}`;
-      const existing = state.networthHistory.find(h => h.label === label);
-      if (existing) existing.value = Math.round(nw.total);
-      else state.networthHistory.push({ label, value: Math.round(nw.total) });
-      saveState(); renderNetworth(); showToast(`Snapshot für ${label} gespeichert!`);
+      const nw = getNetworthBreakdown();
+      const ym = new Date().toISOString().slice(0, 7);
+      const existing = state.networthHistory.find(h => h.month === ym);
+      if (existing) existing.value = Number(nw.total.toFixed(2));
+      else state.networthHistory.push({ month: ym, value: Number(nw.total.toFixed(2)) });
+      state.networthHistory.sort((a, b) => a.month.localeCompare(b.month));
+      saveState();
+      renderNetworth();
+      showToast(`Snapshot für ${ym} gespeichert!`);
     }
 
     // =========================================================
-    // 6. REGELN, BUDGETS & BACKUP
+    // 6. REGELN & BUDGETS
     // =========================================================
     function renderRules() {
       let totalB = 0;
-      document.getElementById('rules-budgets-list').innerHTML = EXPENSE_CATS.map(c => {
-        const v = Number(state.budgets[c]) || 0; totalB += v;
+      document.getElementById('rules-budgets-list').innerHTML = EXPENSE_CATS.map(cat => {
+        const val = Number(state.budgets[cat]) || 0;
+        totalB += val;
         return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span class="text-sm text-slate-200 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full" style="background:${CAT_COLORS[c]}"></span>${c}</span>
-            <input type="number" min="0" step="5" value="${v}" onchange="updateBudget('${c}', this.value)" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-right text-sm font-bold text-white" />
+          <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <span class="text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background:${CAT_COLORS[cat]}"></span>${esc(cat)}
+            </span>
+            <input type="number" step="5" min="0" value="${val}" onchange="updateBudget('${esc(cat)}', this.value)" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-right text-sm font-bold text-white" />
           </div>`;
       }).join('');
-      document.getElementById('rules-total-budget').textContent = fmtEur(totalB);
+      document.getElementById('rules-total-budget').textContent = fmtEUR(totalB);
 
-      const sel = document.getElementById('new-rule-cat');
-      if (!sel.options.length) sel.innerHTML = ALL_CATS.map(c => `<option value="${c}">${c}</option>`).join('');
-
-      document.getElementById('rules-list').innerHTML = state.rules.map((r, i) => `
-        <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-          <div class="flex flex-col">
-            <button onclick="moveRule(${i},-1)" ${i === 0 ? 'disabled' : ''} class="text-slate-400 hover:text-white disabled:opacity-20"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button>
-            <button onclick="moveRule(${i},1)" ${i === state.rules.length - 1 ? 'disabled' : ''} class="text-slate-400 hover:text-white disabled:opacity-20"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
+      document.getElementById('rules-list').innerHTML = state.rules.length ? state.rules.map(r => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs sm:text-sm">
+          <div class="flex items-center gap-2 min-w-0">
+            <code class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-semibold truncate">${esc(r.keyword)}</code>
+            <span class="text-slate-500">→</span>
+            <span class="text-slate-200 font-medium truncate">${esc(r.category)}</span>
           </div>
-          <input type="text" value="${esc(r.keyword)}" onchange="updateRuleKw('${r.id}', this.value)" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white" />
-          <select onchange="updateRuleCat('${r.id}', this.value)" class="w-40 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">
-            ${ALL_CATS.map(c => `<option value="${c}" ${c === r.category ? 'selected' : ''}>${c}</option>`).join('')}
-          </select>
-          <button onclick="delRule('${r.id}')" class="p-1 text-slate-500 hover:text-rose-400"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>`).join('');
+          <button onclick="deleteRule('${r.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>`).join('') : `<div class="text-center py-6 text-slate-500 text-sm">Noch keine Regeln angelegt.</div>`;
+
       lucide.createIcons();
     }
 
-    function updateBudget(c, v) { state.budgets[c] = Math.max(0, parseFloat(v) || 0); saveState(); renderRules(); showToast('Budget aktualisiert'); }
+    function updateBudget(cat, val) {
+      state.budgets[cat] = Math.max(0, parseFloat(val) || 0);
+      saveState();
+      renderRules();
+    }
+
     function addRule(e) {
       e.preventDefault();
       const kw = document.getElementById('new-rule-kw').value;
+      const cat = document.getElementById('new-rule-cat').value;
       if (!kw.trim()) return;
-      state.rules.push({ id: 'r_' + Date.now(), keyword: kw, category: document.getElementById('new-rule-cat').value });
+      state.rules.push({ id: 'r_' + Date.now(), keyword: kw, category: cat });
       document.getElementById('new-rule-kw').value = '';
-      saveState(); renderRules(); showToast('Regel hinzugefügt');
+      saveState();
+      renderRules();
+      showToast('Regel hinzugefügt!');
     }
-    function updateRuleKw(id, v) { const r = state.rules.find(x => x.id === id); if (r) { r.keyword = v; saveState(); } }
-    function updateRuleCat(id, v) { const r = state.rules.find(x => x.id === id); if (r) { r.category = v; saveState(); } }
-    function moveRule(i, d) {
-      const t = i + d; if (t < 0 || t >= state.rules.length) return;
-      [state.rules[i], state.rules[t]] = [state.rules[t], state.rules[i]];
-      saveState(); renderRules();
-    }
-    function delRule(id) { state.rules = state.rules.filter(r => r.id !== id); saveState(); renderRules(); }
 
-    // Backup & Reset
+    function deleteRule(id) {
+      state.rules = state.rules.filter(r => r.id !== id);
+      saveState();
+      renderRules();
+    }
+
+    function applyRulesToAllTransactions() {
+      let changed = 0;
+      for (const tx of state.transactions) {
+        const newCat = categorizeText(tx.recipient, tx.purpose, tx.amount);
+        if (newCat !== tx.category) { tx.category = newCat; changed++; }
+      }
+      saveState();
+      showToast(`Regeln angewendet: ${changed} Buchung(en) aktualisiert!`);
+    }
+
+    // =========================================================
+    // 7. BACKUP & SYNC
+    // =========================================================
+    function openBackupModal() {
+      updateLastBackupLabel();
+      document.getElementById('modal-backup').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function updateLastBackupLabel() {
+      const el = document.getElementById('last-backup-label');
+      if (!state.lastBackupAt) {
+        el.textContent = 'Letztes Backup: Noch keins';
+      } else {
+        const d = new Date(state.lastBackupAt);
+        el.textContent = 'Letztes Backup: ' + (isNaN(d.getTime()) ? state.lastBackupAt : d.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr');
+      }
+    }
+
     function exportBackupJSON() {
+      const nowIso = new Date().toISOString();
+      state.lastBackupAt = nowIso;
+      saveState();
+      updateLastBackupLabel();
+
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `FinanzFlow_Pro_Backup_${new Date().toISOString().slice(0, 10)}.json`; a.click();
-      URL.revokeObjectURL(url); showToast('Backup heruntergeladen');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `finanzflow_backup_${nowIso.slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup heruntergeladen!');
     }
-    function importBackupJSON(e) {
-      const f = e.target.files?.[0]; if (!f) return;
+
+    function handleBackupFileInput(e) {
+      const f = e.target.files?.[0];
+      if (f) processBackupFile(f);
+      e.target.value = '';
+    }
+
+    function processBackupFile(file) {
       const r = new FileReader();
       r.onload = ev => {
         try {
-          state = { ...getDefaultState(), ...JSON.parse(ev.target.result) };
-          saveState(); renderCurrentView(); showToast('Backup wiederhergestellt!');
-        } catch { showToast('Ungültige JSON-Datei', 'error'); }
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.transactions)) {
+            return showToast('Ungültige FinanzFlow Backup-Datei', 'error');
+          }
+          pendingRestoreState = { ...getDefaultState(), ...parsed };
+
+          const items = [
+            { label: 'Transaktionen', val: pendingRestoreState.transactions.length },
+            { label: 'Regeln', val: (pendingRestoreState.rules || []).length },
+            { label: 'Portfolio-Positionen', val: (pendingRestoreState.portfolio || []).length },
+            { label: 'Konten', val: (pendingRestoreState.accounts || []).length },
+            { label: 'Snapshots', val: (pendingRestoreState.networthHistory || []).length }
+          ];
+          document.getElementById('restore-summary-grid').innerHTML = items.map(it => `
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between">
+              <span class="text-slate-400">${it.label}</span>
+              <span class="font-bold text-amber-300">${it.val}</span>
+            </div>`).join('');
+
+          closeModal('modal-backup');
+          document.getElementById('modal-restore').classList.remove('hidden');
+          lucide.createIcons();
+        } catch {
+          showToast('JSON-Datei konnte nicht gelesen werden', 'error');
+        }
       };
-      r.readAsText(f); e.target.value = '';
+      r.readAsText(file);
     }
+
+    function cancelRestoreBackup() {
+      pendingRestoreState = null;
+      closeModal('modal-restore');
+    }
+
+    function confirmRestoreBackup() {
+      if (!pendingRestoreState) return cancelRestoreBackup();
+      state = pendingRestoreState;
+      pendingRestoreState = null;
+      saveState();
+      closeModal('modal-restore');
+      renderCurrentView();
+      showToast('Backup erfolgreich wiederhergestellt!');
+    }
+
+    function confirmClearAllData() {
+      closeModal('modal-backup');
+      openConfirm(
+        'Alle Daten leeren?',
+        'Alle Transaktionen, Portfolio-Positionen und Snapshots werden entfernt, damit du sauber mit deinen eigenen Daten starten kannst. Deine Budgets & Regeln bleiben erhalten.',
+        () => {
+          state.transactions = [];
+          state.portfolio = [];
+          state.accounts = [
+            { id: 'a1', name: 'Volksbank Girokonto', type: 'cash', balance: 0 },
+            { id: 'a2', name: 'Tagesgeld', type: 'cash', balance: 0 }
+          ];
+          state.networthHistory = [];
+          saveState();
+          renderCurrentView();
+          showToast('Alle Daten geleert – bereit für deine eigenen Daten!', 'info');
+        }
+      );
+    }
+
     function confirmResetDemo() {
-      openConfirm('Beispieldaten zurücksetzen?', 'Alle aktuellen Änderungen werden durch die Demo-Daten ersetzt.', () => {
-        state = getDefaultState(); saveState(); renderCurrentView(); showToast('Beispieldaten wiederhergestellt', 'info');
+      closeModal('modal-backup');
+      openConfirm('Demo-Daten laden?', 'Alle aktuellen Änderungen werden durch die Beispieldaten ersetzt.', () => {
+        state = getDefaultState();
+        saveState();
+        renderCurrentView();
+        showToast('Beispieldaten geladen', 'info');
       });
     }
 
@@ -1838,6 +2290,8 @@
     // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      populateCatSelects();
+
       document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
 
       const dz = document.getElementById('csv-dropzone');
@@ -1845,6 +2299,12 @@
       dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-emerald-400'); });
       dz.addEventListener('dragleave', () => dz.classList.remove('border-emerald-400'));
       dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('border-emerald-400'); if (e.dataTransfer.files[0]) processCSV(e.dataTransfer.files[0]); });
+
+      const bdz = document.getElementById('backup-dropzone');
+      bdz.addEventListener('click', () => document.getElementById('backup-file-input').click());
+      bdz.addEventListener('dragover', e => { e.preventDefault(); bdz.classList.add('border-amber-400'); });
+      bdz.addEventListener('dragleave', () => bdz.classList.remove('border-amber-400'));
+      bdz.addEventListener('drop', e => { e.preventDefault(); bdz.classList.remove('border-amber-400'); if (e.dataTransfer.files[0]) processBackupFile(e.dataTransfer.files[0]); });
 
       switchView('dashboard');
     });

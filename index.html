@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FinanzFlow Pro – Budget, Portfolio & Networth</title>
+  <title>FinanzFlow Pro – Budget, Portfolio &amp; Networth</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -380,7 +380,7 @@
                     <th class="py-3.5 px-4">Empfänger &amp; Verwendungszweck</th>
                     <th class="py-3.5 px-4">Kategorie</th>
                     <th class="py-3.5 px-4 text-right">Betrag</th>
-                    <th class="py-3.5 px-4 w-10"></th>
+                    <th class="py-3.5 px-4 w-16"></th>
                   </tr>
                 </thead>
                 <tbody id="tx-table-body" class="divide-y divide-slate-800/60 text-sm"></tbody>
@@ -421,7 +421,7 @@
               <div class="text-xs sm:text-sm">
                 <div class="font-semibold text-indigo-200">Automatischer Doppelzählungs-Schutz</div>
                 <p class="text-slate-400 mt-0.5">
-                  Filtert reine Bankeinzüge / Abbuchungen vom Bankkonto (z. B. <em>„Bankgutschrift auf PayPal-Konto“</em>, <em>„Allgemeine Abbuchung“</em>) automatisch heraus.
+                  Filtert reine Bankeinzüge / Abbuchungen vom Bankkonto (z. B. <em>„Bankgutschrift auf PayPal-Konto“</em>, <em>„Einzug von Bankkonto“</em>, <em>„Allgemeine Abbuchung“</em> ohne Händler) automatisch heraus. Nur abgeschlossene Zahlungen werden übernommen.
                 </p>
               </div>
             </label>
@@ -433,7 +433,7 @@
               <i data-lucide="trending-up" class="w-4 h-4"></i> Trade Republic Portfolio- &amp; Buchungs-Optionen
             </div>
             <p class="text-xs text-slate-400">
-              Käufe, Sparpläne und Verkäufe werden automatisch pro Wertpapier/ISIN aggregiert und direkt im <strong>Portfolio</strong>-Reiter aktualisiert. Optional kannst du Erträge oder Sparpläne zusätzlich in deine Transaktionen übernehmen:
+              Erkennt alle <code>TRADING</code>-Zeilen (<code>BUY</code>, <code>SELL</code>, <code>SAVINGS_PLAN</code>) anhand von ISIN (<code>symbol</code>), Anteilen (<code>shares</code>) &amp; Kurs (<code>price</code>) und aggregiert sie direkt für dein <strong>Portfolio</strong>.
             </p>
             <div class="space-y-2 pt-1">
               <label class="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
@@ -479,7 +479,7 @@
                 <thead class="bg-slate-900 text-slate-400 sticky top-0">
                   <tr>
                     <th class="py-2 px-3">Datum</th>
-                    <th class="py-2 px-3">Empfänger</th>
+                    <th class="py-2 px-3">Empfänger &amp; Zweck</th>
                     <th class="py-2 px-3">Auto-Kategorie</th>
                     <th class="py-2 px-3 text-right">Betrag</th>
                   </tr>
@@ -732,14 +732,15 @@
   <!-- =========================================================
        MODALS
   ========================================================== -->
-  <!-- 1. Manual Transaction Modal -->
+  <!-- 1. Manual Transaction Modal (Add & Edit) -->
   <div id="modal-tx" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-sm">
     <div class="glass-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 border-slate-700">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-white">Neue Buchung</h3>
+        <h3 id="m-tx-title" class="text-lg font-bold text-white">Neue Buchung</h3>
         <button onclick="closeModal('modal-tx')" class="p-1.5 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="saveManualTx(event)" class="space-y-3.5">
+        <input type="hidden" id="m-tx-id" />
         <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950 border border-slate-800">
           <button type="button" id="m-tx-exp" onclick="setManualTxType('expense')" class="py-2 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300">Ausgabe (−)</button>
           <button type="button" id="m-tx-inc" onclick="setManualTxType('income')" class="py-2 rounded-lg text-xs font-semibold text-slate-400">Einnahme / Rückz. (+)</button>
@@ -793,12 +794,12 @@
         <input type="hidden" id="m-pos-id" />
         <div>
           <label class="block text-xs text-slate-400 mb-1">Name</label>
-          <input id="m-pos-name" type="text" required placeholder="z. B. iShares Core MSCI World" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+          <input id="m-pos-name" type="text" required placeholder="z. B. Vanguard FTSE All-World" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs text-slate-400 mb-1">ISIN / Ticker</label>
-            <input id="m-pos-ticker" type="text" required placeholder="IE00B4L5Y983" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <input id="m-pos-ticker" type="text" required placeholder="IE00BK5BQT80" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Anlageklasse</label>
@@ -813,7 +814,7 @@
         <div class="grid grid-cols-3 gap-2.5">
           <div>
             <label class="block text-xs text-slate-400 mb-1">Anteile</label>
-            <input id="m-pos-shares" type="number" step="0.0001" min="0" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white" />
+            <input id="m-pos-shares" type="number" step="0.000001" min="0" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Ø Kaufkurs (€)</label>
@@ -1031,9 +1032,8 @@
           { id: 't17', date: '2026-11-22', source: 'PayPal', recipient: 'Elektronik Shop', purpose: 'Mikrocontroller & Bauteile', amount: -54.00, category: 'Shopping & Hobbys' }
         ],
         portfolio: [
-          { id: 'p1', name: 'iShares Core MSCI World', ticker: 'IE00B4L5Y983', assetClass: 'ETF', shares: 48.5, buyPrice: 88.20, currentPrice: 101.40, sparplan: 250 },
-          { id: 'p2', name: 'iShares Core MSCI EM IMI', ticker: 'IE00BKM4GZ66', assetClass: 'ETF', shares: 35.0, buyPrice: 30.50, currentPrice: 34.10, sparplan: 100 },
-          { id: 'p3', name: 'TR Zinskonto (Cash)', ticker: 'EUR-CASH', assetClass: 'Cash/Zinsen', shares: 1, buyPrice: 1200.00, currentPrice: 1200.00, sparplan: 0 }
+          { id: 'p1', name: 'FTSE All-World USD (Acc)', ticker: 'IE00BK5BQT80', assetClass: 'ETF', shares: 28.5, buyPrice: 126.40, currentPrice: 141.04, sparplan: 250 },
+          { id: 'p2', name: 'TR Zinskonto (Cash)', ticker: 'EUR-CASH', assetClass: 'Cash/Zinsen', shares: 1, buyPrice: 1200.00, currentPrice: 1200.00, sparplan: 0 }
         ],
         accounts: [
           { id: 'a1', name: 'Volksbank Girokonto', type: 'cash', balance: 1850.00 },
@@ -1041,10 +1041,10 @@
           { id: 'a3', name: 'Bargeld', type: 'cash', balance: 120.00 }
         ],
         networthHistory: [
-          { month: '2026-08', value: 9850 },
-          { month: '2026-09', value: 10420 },
-          { month: '2026-10', value: 11180 },
-          { month: '2026-11', value: 11781.40 }
+          { month: '2026-08', value: 8450 },
+          { month: '2026-09', value: 8920 },
+          { month: '2026-10', value: 9380 },
+          { month: '2026-11', value: 9689.64 }
         ]
       };
     }
@@ -1107,7 +1107,7 @@
       el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs sm:text-sm transition-all duration-300 ${colors}`;
       el.textContent = msg;
       container.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
     }
 
     function closeModal(id) {
@@ -1131,7 +1131,6 @@
     function categorizeText(recipient, purpose, amount) {
       const haystack = `${recipient || ''} ${purpose || ''}`.toLowerCase();
       let matched = null;
-      // Bottom-most (most specific) rule wins
       for (const r of state.rules) {
         if (r.keyword && haystack.includes(r.keyword.toLowerCase())) {
           matched = r.category;
@@ -1194,12 +1193,11 @@
       for (const tx of txs) {
         const amt = Number(tx.amount) || 0;
         if (tx.category === SPECIAL_CAT) {
-          // Sparen: neither income nor expense, track outflows for pie & breakdown
           if (amt < 0) savingsOut += Math.abs(amt);
         } else if (INCOME_CATS.includes(tx.category)) {
           if (amt > 0) income += amt;
         } else if (EXPENSE_CATS.includes(tx.category)) {
-          // Refunds (positive amounts) reduce the expense category directly!
+          // Positive amounts (e.g. WG PayPal repayments) reduce that category's expense
           catNet[tx.category] += (-amt);
         } else {
           if (amt < 0) catNet['Sonstiges'] += Math.abs(amt);
@@ -1392,8 +1390,9 @@
             </select>
           </td>
           <td class="py-3 px-4 text-right font-bold whitespace-nowrap ${t.amount >= 0 ? 'text-emerald-400' : 'text-white'}">${fmtEUR(t.amount)}</td>
-          <td class="py-3 px-4 text-right">
-            <button onclick="deleteTx('${t.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <button onclick="openEditTxModal('${t.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-300" title="Bearbeiten"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+            <button onclick="deleteTx('${t.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400" title="Löschen"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </td>
         </tr>`).join('') : `<tr><td colspan="6" class="py-10 text-center text-slate-500 text-sm">Keine Buchungen gefunden.</td></tr>`;
 
@@ -1412,6 +1411,7 @@
             <select onchange="updateTxCategory('${t.id}', this.value)" class="flex-1 bg-slate-900 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
               ${catOptions(t.category)}
             </select>
+            <button onclick="openEditTxModal('${t.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-300"><i data-lucide="pencil" class="w-4 h-4"></i></button>
             <button onclick="deleteTx('${t.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
           </div>
         </div>`).join('') : `<div class="glass-card rounded-2xl p-8 text-center text-slate-500 text-sm">Keine Buchungen gefunden.</div>`;
@@ -1432,11 +1432,30 @@
     }
 
     function openAddTxModal() {
+      document.getElementById('m-tx-title').textContent = 'Neue Buchung';
+      document.getElementById('m-tx-id').value = '';
       document.getElementById('m-tx-date').value = new Date().toISOString().slice(0, 10);
       document.getElementById('m-tx-amount').value = '';
+      document.getElementById('m-tx-source').value = 'Manuell';
       document.getElementById('m-tx-recipient').value = '';
       document.getElementById('m-tx-purpose').value = '';
       setManualTxType('expense');
+      document.getElementById('modal-tx').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openEditTxModal(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('m-tx-title').textContent = 'Buchung bearbeiten';
+      document.getElementById('m-tx-id').value = tx.id;
+      document.getElementById('m-tx-date').value = tx.date;
+      document.getElementById('m-tx-amount').value = Math.abs(tx.amount).toFixed(2);
+      document.getElementById('m-tx-source').value = tx.source || 'Manuell';
+      document.getElementById('m-tx-cat').value = tx.category;
+      document.getElementById('m-tx-recipient').value = tx.recipient || '';
+      document.getElementById('m-tx-purpose').value = tx.purpose || '';
+      setManualTxType(tx.amount >= 0 ? 'income' : 'expense');
       document.getElementById('modal-tx').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -1449,9 +1468,10 @@
 
     function saveManualTx(e) {
       e.preventDefault();
+      const id = document.getElementById('m-tx-id').value;
       const rawAmt = Math.abs(parseFloat(document.getElementById('m-tx-amount').value) || 0);
-      const tx = {
-        id: 'tx_' + Date.now(),
+      const txObj = {
+        id: id || ('tx_' + Date.now()),
         date: document.getElementById('m-tx-date').value,
         source: document.getElementById('m-tx-source').value,
         recipient: document.getElementById('m-tx-recipient').value.trim(),
@@ -1459,7 +1479,12 @@
         amount: manualTxType === 'expense' ? -rawAmt : rawAmt,
         category: document.getElementById('m-tx-cat').value
       };
-      state.transactions.push(tx);
+      if (id) {
+        const idx = state.transactions.findIndex(t => t.id === id);
+        if (idx !== -1) state.transactions[idx] = { ...state.transactions[idx], ...txObj };
+      } else {
+        state.transactions.push(txObj);
+      }
       saveState();
       closeModal('modal-tx');
       renderCurrentView();
@@ -1467,15 +1492,30 @@
     }
 
     // =========================================================
-    // 3. CSV IMPORT (VOLKSBANK, PAYPAL, TRADE REPUBLIC)
+    // 3. RFC-4180 QUOTE-AWARE CSV PARSER & IMPORTERS
     // =========================================================
     function setImportMode(mode) {
       importMode = mode;
       cancelImportPreview();
       const tabs = {
-        volksbank: { id: 'imp-tab-vb', active: 'bg-blue-500/20 text-blue-300 border border-blue-500/30', title: 'Volksbank CSV-Datei hier ablegen', desc: 'Erkennt Buchungstag/Datum, Empfänger, Verwendungszweck & Betrag automatisch mit Duplikat-Schutz.' },
-        paypal: { id: 'imp-tab-pp', active: 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30', title: 'PayPal CSV-Datei hier ablegen', desc: 'Erkennt PayPal-Aktivitäten und filtert Bankeinzüge auf Wunsch automatisch heraus.' },
-        traderepublic: { id: 'imp-tab-tr', active: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30', title: 'Trade Republic CSV-Datei hier ablegen', desc: 'Aggregiert Käufe, Sparpläne & Verkäufe pro Wertpapier/ISIN direkt für dein Portfolio.' }
+        volksbank: {
+          id: 'imp-tab-vb',
+          active: 'bg-blue-500/20 text-blue-300 border border-blue-500/30',
+          title: 'Volksbank CSV-Datei hier ablegen',
+          desc: 'Erkennt Buchungstag/Datum, Empfänger, Verwendungszweck & Betrag automatisch mit Duplikat-Schutz.'
+        },
+        paypal: {
+          id: 'imp-tab-pp',
+          active: 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30',
+          title: 'PayPal CSV-Datei hier ablegen',
+          desc: 'Unterstützt das deutsche PayPal-Format (Datum, Name, Typ, Status, Brutto/Netto, Transaktionscode) inkl. Doppelzählungs-Schutz.'
+        },
+        traderepublic: {
+          id: 'imp-tab-tr',
+          active: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30',
+          title: 'Trade Republic CSV-Datei hier ablegen',
+          desc: 'Unterstützt den TR-Transaktionsexport (category: TRADING, symbol/ISIN, shares, price, amount) direkt für dein Portfolio.'
+        }
       };
       Object.entries(tabs).forEach(([k, cfg]) => {
         const el = document.getElementById(cfg.id);
@@ -1487,13 +1527,19 @@
       document.getElementById('tr-options-box').classList.toggle('hidden', mode !== 'traderepublic');
     }
 
-    function parseGermanNumber(val) {
+    /**
+     * Parses both German ("-20,00", "-1.234,56") and English ("0.0638110000", "141.04", "-9.00") numeric strings.
+     */
+    function parseFlexibleNumber(val) {
       if (val === undefined || val === null) return 0;
       let s = String(val).replace(/[€$£\s]/g, '').trim();
       if (!s) return 0;
       if (s.includes(',') && s.includes('.')) {
-        if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
-        else s = s.replace(/,/g, '');
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
       } else if (s.includes(',')) {
         s = s.replace(',', '.');
       }
@@ -1518,41 +1564,91 @@
       return new Date().toISOString().slice(0, 10);
     }
 
-    function parseCSVLines(text) {
+    /**
+     * Detects delimiter (',' vs ';') strictly OUTSIDE quoted strings.
+     */
+    function detectDelimiterOutsideQuotes(line) {
+      let commas = 0, semis = 0, inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQ && line[i + 1] === '"') { i++; }
+          else { inQ = !inQ; }
+        } else if (!inQ) {
+          if (ch === ',') commas++;
+          else if (ch === ';') semis++;
+        }
+      }
+      return semis > commas ? ';' : ',';
+    }
+
+    /**
+     * Proper RFC-4180 quote-aware CSV parser.
+     * Strips UTF-8 BOM, auto-detects delimiter outside quotes, handles escaped "" quotes and commas inside quotes.
+     */
+    function parseCSV(text) {
       const clean = text.replace(/^\uFEFF/, '');
-      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
-      if (lines.length < 2) return { headers: [], rows: [] };
+      const rawLines = clean.split(/\r?\n/);
 
-      // Detect delimiter (; or ,)
-      let headerIdx = 0;
-      for (let i = 0; i < Math.min(10, lines.length); i++) {
-        if (/datum|date|buchungstag|betrag|amount|isin|name|typ|type/i.test(lines[i])) {
-          headerIdx = i; break;
+      // Find header line (skipping metadata lines in Volksbank exports if any)
+      let headerLineIdx = 0;
+      for (let i = 0; i < Math.min(15, rawLines.length); i++) {
+        const l = rawLines[i].trim();
+        if (!l) continue;
+        if (/buchungstag|datum|datetime|"date"|betrag|brutto|netto|amount|symbol|transaktionscode/i.test(l)) {
+          headerLineIdx = i;
+          break;
         }
       }
-      const sample = lines[headerIdx];
-      const sep = (sample.match(/;/g) || []).length >= (sample.match(/,/g) || []).length ? ';' : ',';
 
-      const splitLine = (line) => {
-        const out = [];
-        let cur = '', inQ = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') { inQ = !inQ; }
-          else if (ch === sep && !inQ) { out.push(cur.trim()); cur = ''; }
-          else { cur += ch; }
+      const contentFromHeader = rawLines.slice(headerLineIdx).join('\n');
+      const sep = detectDelimiterOutsideQuotes(rawLines[headerLineIdx] || '');
+
+      const records = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < contentFromHeader.length; i++) {
+        const ch = contentFromHeader[i];
+        const next = contentFromHeader[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"') {
+            if (next === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === sep) {
+            row.push(field.trim());
+            field = '';
+          } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(field.trim());
+            if (row.some(c => c !== '')) records.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
         }
-        out.push(cur.trim());
-        return out;
-      };
-
-      const headers = splitLine(lines[headerIdx]).map(h => h.replace(/^"|"$/g, '').trim());
-      const rows = [];
-      for (let i = headerIdx + 1; i < lines.length; i++) {
-        const cols = splitLine(lines[i]);
-        if (cols.length >= 2) rows.push(cols);
       }
-      return { headers, rows };
+      if (field !== '' || row.length > 0) {
+        row.push(field.trim());
+        if (row.some(c => c !== '')) records.push(row);
+      }
+
+      if (records.length < 2) return { headers: [], rows: [] };
+      const headers = records[0].map(h => h.replace(/^\uFEFF/, '').trim());
+      return { headers, rows: records.slice(1) };
     }
 
     function findCol(headers, patterns) {
@@ -1572,55 +1668,49 @@
     function processCSV(file) {
       const reader = new FileReader();
       reader.onload = ev => {
-        const { headers, rows } = parseCSVLines(ev.target.result);
-        if (!headers.length || !rows.length) return showToast('CSV konnte nicht gelesen werden', 'error');
-
+        const { headers, rows } = parseCSV(ev.target.result);
+        if (!headers.length || !rows.length) {
+          return showToast('CSV konnte nicht gelesen werden', 'error');
+        }
         if (importMode === 'traderepublic') {
           parseTradeRepublicCSV(headers, rows);
+        } else if (importMode === 'paypal') {
+          parsePayPalCSV(headers, rows);
         } else {
-          parseBankOrPayPalCSV(headers, rows);
+          parseVolksbankCSV(headers, rows);
         }
       };
       reader.readAsText(file, 'UTF-8');
     }
 
-    function parseBankOrPayPalCSV(headers, rows) {
-      const isPP = importMode === 'paypal';
-      const ignoreFunding = isPP && document.getElementById('pp-ignore-funding').checked;
-
+    // --- 3a. VOLKSBANK CSV ---
+    function parseVolksbankCSV(headers, rows) {
       const idxDate = findCol(headers, [/buchungstag/, /datum/, /date/]);
-      const idxRec = findCol(headers, [/name zahlungsbeteiligter/, /empf/, /name/, /auftraggeber/]);
-      const idxPurp = findCol(headers, [/verwendungszweck/, /artikelbezeichnung/, /beschreibung/, /typ/, /type/, /subject/]);
-      const idxAmt = findCol(headers, [/betrag/, /netto/, /brutto/, /amount/, /gross/]);
-      const idxType = findCol(headers, [/^typ$/, /^type$/]);
+      const idxRec = findCol(headers, [/name zahlungsbeteiligter/, /empf/, /auftraggeber/, /name/]);
+      const idxPurp = findCol(headers, [/verwendungszweck/, /beschreibung/, /buchungstext/]);
+      const idxAmt = findCol(headers, [/betrag/, /amount/]);
 
-      if (idxAmt === -1) return showToast('Betrags-Spalte nicht gefunden', 'error');
+      if (idxAmt === -1) return showToast('Betrags-Spalte in Volksbank-CSV nicht gefunden', 'error');
 
-      const existingKeys = new Set(state.transactions.map(t => `${t.date}|${t.amount.toFixed(2)}|${(t.recipient || '').toLowerCase()}`));
+      const existingKeys = new Set(state.transactions.map(t => `${t.date}|${Number(t.amount).toFixed(2)}|${(t.recipient || '').toLowerCase()}`));
       pendingImportRows = [];
-      let skippedDup = 0, skippedFunding = 0;
+      let skippedDup = 0;
 
       for (const r of rows) {
-        const amt = parseGermanNumber(r[idxAmt]);
+        const amt = parseFlexibleNumber(r[idxAmt]);
         if (amt === 0) continue;
         const date = normalizeDate(idxDate !== -1 ? r[idxDate] : '');
-        const rec = (idxRec !== -1 ? r[idxRec] : '') || (isPP ? 'PayPal' : 'Unbekannt');
+        const rec = (idxRec !== -1 ? r[idxRec] : '') || 'Unbekannt';
         const purp = idxPurp !== -1 ? r[idxPurp] : '';
-        const typeStr = idxType !== -1 ? r[idxType] : '';
-
-        if (ignoreFunding && /bankgutschrift|allgemeine abbuchung|einzahlung|bank deposit|general withdrawal|abbuchung vom bankkonto/i.test(`${typeStr} ${purp} ${rec}`)) {
-          skippedFunding++;
-          continue;
-        }
 
         const key = `${date}|${amt.toFixed(2)}|${rec.toLowerCase()}`;
         if (existingKeys.has(key)) { skippedDup++; continue; }
         existingKeys.add(key);
 
         pendingImportRows.push({
-          id: 'imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          id: 'vb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
           date,
-          source: isPP ? 'PayPal' : 'Volksbank',
+          source: 'Volksbank',
           recipient: rec,
           purpose: purp,
           amount: amt,
@@ -1628,54 +1718,175 @@
         });
       }
 
+      renderStandardImportPreview(skippedDup, 0, 0);
+    }
+
+    // --- 3b. PAYPAL CSV (Exact German Format) ---
+    function parsePayPalCSV(headers, rows) {
+      const ignoreFunding = document.getElementById('pp-ignore-funding').checked;
+
+      const idxDate = findCol(headers, [/^datum$/, /^date$/]);
+      const idxName = findCol(headers, [/^name$/]);
+      const idxType = findCol(headers, [/^typ$/, /^type$/]);
+      const idxStatus = findCol(headers, [/^status$/]);
+      const idxNetto = findCol(headers, [/^netto$/, /^net$/]);
+      const idxBrutto = findCol(headers, [/^brutto$/, /^gross$/]);
+      const idxTxCode = findCol(headers, [/transaktionscode/, /transaction id/]);
+      const idxItem = findCol(headers, [/artikelbezeichnung/, /item title/, /beschreibung/]);
+
+      if (idxNetto === -1 && idxBrutto === -1) {
+        return showToast('Netto-/Brutto-Spalte in PayPal-CSV nicht gefunden', 'error');
+      }
+
+      const existingTxCodes = new Set(state.transactions.filter(t => t.externalId).map(t => t.externalId));
+      const existingKeys = new Set(state.transactions.map(t => `${t.date}|${Number(t.amount).toFixed(2)}|${(t.recipient || '').toLowerCase()}`));
+
+      pendingImportRows = [];
+      let skippedDup = 0, skippedFunding = 0, skippedStatus = 0;
+
+      for (const r of rows) {
+        // Filter by Status "Abgeschlossen" / "Completed"
+        if (idxStatus !== -1) {
+          const st = (r[idxStatus] || '').toLowerCase();
+          if (st && !/abgeschlossen|completed/i.test(st)) {
+            skippedStatus++;
+            continue;
+          }
+        }
+
+        const rawNetto = idxNetto !== -1 ? r[idxNetto] : '';
+        const rawBrutto = idxBrutto !== -1 ? r[idxBrutto] : '';
+        const amt = rawNetto !== '' ? parseFlexibleNumber(rawNetto) : parseFlexibleNumber(rawBrutto);
+        if (amt === 0) continue;
+
+        const date = normalizeDate(idxDate !== -1 ? r[idxDate] : '');
+        const name = (idxName !== -1 ? r[idxName] : '').trim();
+        const typeStr = (idxType !== -1 ? r[idxType] : '').trim();
+        const itemStr = (idxItem !== -1 ? r[idxItem] : '').trim();
+        const txCode = (idxTxCode !== -1 ? r[idxTxCode] : '').trim();
+
+        // Double-counting protection for bank funding transfers
+        if (ignoreFunding) {
+          const isBankFunding = /bankgutschrift auf paypal-konto|einzug von bankkonto|bank deposit|general withdrawal|abbuchung vom bankkonto/i.test(typeStr)
+            || (/allgemeine abbuchung/i.test(typeStr) && !name);
+          if (isBankFunding) {
+            skippedFunding++;
+            continue;
+          }
+        }
+
+        const recipient = name || typeStr || 'PayPal';
+        const purposeParts = [typeStr, itemStr].filter(Boolean);
+        const purpose = purposeParts.join(' – ');
+
+        // Duplicate protection via Transaktionscode + fallback key
+        const fallbackKey = `${date}|${amt.toFixed(2)}|${recipient.toLowerCase()}`;
+        if ((txCode && existingTxCodes.has(txCode)) || existingKeys.has(fallbackKey)) {
+          skippedDup++;
+          continue;
+        }
+        if (txCode) existingTxCodes.add(txCode);
+        existingKeys.add(fallbackKey);
+
+        pendingImportRows.push({
+          id: 'pp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          externalId: txCode || undefined,
+          date,
+          source: 'PayPal',
+          recipient,
+          purpose,
+          amount: amt,
+          category: categorizeText(recipient, purpose, amt)
+        });
+      }
+
+      renderStandardImportPreview(skippedDup, skippedFunding, skippedStatus);
+    }
+
+    function renderStandardImportPreview(skippedDup, skippedFunding, skippedStatus) {
       document.getElementById('tr-preview-box').classList.add('hidden');
       document.getElementById('import-preview-box').classList.remove('hidden');
-      document.getElementById('import-preview-stats').textContent =
-        `${pendingImportRows.length} neue Buchungen bereit · ${skippedDup} Duplikate übersprungen` + (skippedFunding ? ` · ${skippedFunding} Bankeinzüge gefiltert` : '');
 
-      document.getElementById('import-preview-tbody').innerHTML = pendingImportRows.slice(0, 100).map(r => `
+      const stats = [`${pendingImportRows.length} neue Buchungen bereit`];
+      if (skippedDup) stats.push(`${skippedDup} Duplikate übersprungen`);
+      if (skippedFunding) stats.push(`${skippedFunding} Bankeinzüge gefiltert`);
+      if (skippedStatus) stats.push(`${skippedStatus} nicht abgeschlossen`);
+      document.getElementById('import-preview-stats').textContent = stats.join(' · ');
+
+      document.getElementById('import-preview-tbody').innerHTML = pendingImportRows.slice(0, 150).map(r => `
         <tr>
-          <td class="py-2 px-3 text-slate-400">${esc(r.date)}</td>
-          <td class="py-2 px-3 text-white font-medium">${esc(r.recipient)}</td>
+          <td class="py-2 px-3 text-slate-400 whitespace-nowrap">${esc(r.date)}</td>
+          <td class="py-2 px-3">
+            <div class="text-white font-medium">${esc(r.recipient)}</div>
+            ${r.purpose ? `<div class="text-[11px] text-slate-400 truncate max-w-xs">${esc(r.purpose)}</div>` : ''}
+          </td>
           <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${esc(r.category)}</span></td>
-          <td class="py-2 px-3 text-right font-bold ${r.amount >= 0 ? 'text-emerald-400' : 'text-white'}">${fmtEUR(r.amount)}</td>
+          <td class="py-2 px-3 text-right font-bold whitespace-nowrap ${r.amount >= 0 ? 'text-emerald-400' : 'text-white'}">${fmtEUR(r.amount)}</td>
         </tr>`).join('') || `<tr><td colspan="4" class="py-6 text-center text-slate-500">Keine neuen Buchungen gefunden.</td></tr>`;
     }
 
+    // --- 3c. TRADE REPUBLIC CSV (Exact Format) ---
     function parseTradeRepublicCSV(headers, rows) {
-      const idxDate = findCol(headers, [/datum/, /date/, /zeit/]);
-      const idxType = findCol(headers, [/typ/, /type/, /art/, /transaktion/]);
-      const idxName = findCol(headers, [/titel/, /asset/, /wertpapier/, /name/, /beschreibung/, /title/]);
-      const idxIsin = findCol(headers, [/isin/, /wkn/, /ticker/]);
-      const idxShares = findCol(headers, [/anteile/, /shares/, /quantity/, /stück/, /anzahl/]);
-      const idxPrice = findCol(headers, [/kurs/, /price/, /ausführungskurs/]);
-      const idxAmt = findCol(headers, [/betrag/, /amount/, /gesamt/, /value/, /netto/]);
+      const idxDatetime = findCol(headers, [/^datetime$/]);
+      const idxDate = findCol(headers, [/^date$/, /^datum$/]);
+      const idxCategory = findCol(headers, [/^category$/]);
+      const idxType = findCol(headers, [/^type$/, /^typ$/]);
+      const idxAssetClass = findCol(headers, [/^asset_class$/]);
+      const idxName = findCol(headers, [/^name$/, /titel/, /wertpapier/]);
+      const idxSymbol = findCol(headers, [/^symbol$/, /^isin$/, /wkn/, /ticker/]);
+      const idxShares = findCol(headers, [/^shares$/, /anteile/, /quantity/]);
+      const idxPrice = findCol(headers, [/^price$/, /kurs/]);
+      const idxAmt = findCol(headers, [/^amount$/, /betrag/]);
 
-      const agg = {}; // key: ISIN or Name
+      // Sort chronologically ascending so the latest trade price becomes currentPrice
+      const sortedRows = [...rows].sort((a, b) => {
+        const da = (idxDatetime !== -1 ? a[idxDatetime] : (idxDate !== -1 ? a[idxDate] : '')) || '';
+        const db = (idxDatetime !== -1 ? b[idxDatetime] : (idxDate !== -1 ? b[idxDate] : '')) || '';
+        return da.localeCompare(db);
+      });
+
+      const agg = {};
       const extraTxs = [];
       const addIncome = document.getElementById('tr-opt-income').checked;
       const addSavings = document.getElementById('tr-opt-savings').checked;
 
-      for (const r of rows) {
-        const date = normalizeDate(idxDate !== -1 ? r[idxDate] : '');
-        const typeRaw = (idxType !== -1 ? r[idxType] : '').toLowerCase();
+      for (const r of sortedRows) {
+        const date = normalizeDate(idxDate !== -1 ? r[idxDate] : (idxDatetime !== -1 ? r[idxDatetime] : ''));
+        const catRaw = (idxCategory !== -1 ? r[idxCategory] : '').trim().toUpperCase();
+        const typeRaw = (idxType !== -1 ? r[idxType] : '').trim().toUpperCase();
+        const assetClassRaw = (idxAssetClass !== -1 ? r[idxAssetClass] : '').trim().toUpperCase();
         const name = (idxName !== -1 ? r[idxName] : '').trim();
-        const isin = (idxIsin !== -1 ? r[idxIsin] : '').trim();
-        const shares = Math.abs(parseGermanNumber(idxShares !== -1 ? r[idxShares] : 0));
-        const price = Math.abs(parseGermanNumber(idxPrice !== -1 ? r[idxPrice] : 0));
-        const amt = parseGermanNumber(idxAmt !== -1 ? r[idxAmt] : 0);
+        const symbol = (idxSymbol !== -1 ? r[idxSymbol] : '').trim();
+        const shares = Math.abs(parseFlexibleNumber(idxShares !== -1 ? r[idxShares] : 0));
+        const price = Math.abs(parseFlexibleNumber(idxPrice !== -1 ? r[idxPrice] : 0));
+        const amt = parseFlexibleNumber(idxAmt !== -1 ? r[idxAmt] : 0);
         const absAmt = Math.abs(amt);
 
-        const isBuy = /kauf|buy|sparplan|savings|execution|ausführung/i.test(typeRaw);
-        const isSell = /verkauf|sell/i.test(typeRaw);
-        const isDiv = /dividende|dividend|zins|interest|ausschüttung/i.test(typeRaw);
-        const isSavingsPlan = /sparplan|savings/i.test(typeRaw);
+        const isTradingCat = catRaw === 'TRADING';
+        const isBuy = /^(BUY|SAVINGS_PLAN|SAVING_PLAN|KAUF|SPARPLAN)$/.test(typeRaw) || (isTradingCat && /BUY|SAVING|KAUF|SPARPLAN/.test(typeRaw));
+        const isSell = /^(SELL|VERKAUF)$/.test(typeRaw) || (isTradingCat && /SELL|VERKAUF/.test(typeRaw));
+        const isSavingsPlan = /SAVINGS_PLAN|SAVING_PLAN|SPARPLAN/.test(typeRaw);
+        const isDivOrInt = /DIVIDEND|INTEREST|ZINS|AUSSCHÜTTUNG/.test(`${catRaw} ${typeRaw}`);
 
-        if ((isBuy || isSell) && (isin || name)) {
-          const key = (isin || name).toUpperCase();
+        if ((isBuy || isSell) && (symbol || name)) {
+          const key = (symbol || name).toUpperCase();
           if (!agg[key]) {
-            agg[key] = { name: name || isin, ticker: isin || name, deltaShares: 0, totalBuyCost: 0, totalBuyShares: 0, lastPrice: price };
+            let mappedClass = 'Aktie';
+            if (assetClassRaw === 'FUND' || /etf|msci|ftse|s&p|stoxx|ishares|vanguard|xtrackers/i.test(name)) mappedClass = 'ETF';
+            else if (assetClassRaw === 'CRYPTO' || /bitcoin|ethereum|btc|eth|crypto|solana/i.test(name)) mappedClass = 'Krypto';
+            else if (assetClassRaw === 'STOCK') mappedClass = 'Aktie';
+
+            agg[key] = {
+              name: name || symbol,
+              ticker: symbol || name,
+              assetClass: mappedClass,
+              deltaShares: 0,
+              totalBuyCost: 0,
+              totalBuyShares: 0,
+              lastPrice: price
+            };
           }
+
           const effShares = shares > 0 ? shares : (price > 0 ? absAmt / price : 0);
           const effCost = absAmt > 0 ? absAmt : (effShares * price);
 
@@ -1689,22 +1900,22 @@
             if (isSavingsPlan && addSavings && effCost > 0) {
               extraTxs.push({
                 id: 'tr_sp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                date, source: 'Trade Republic', recipient: name || isin, purpose: 'TR Sparplan', amount: -effCost, category: 'Sparen'
+                date, source: 'Trade Republic', recipient: name || symbol, purpose: 'TR Sparplan', amount: -effCost, category: 'Sparen'
               });
             }
           } else if (isSell) {
             agg[key].deltaShares -= effShares;
             if (price > 0) agg[key].lastPrice = price;
           }
-        } else if (isDiv && addIncome && absAmt > 0) {
+        } else if (isDivOrInt && addIncome && absAmt > 0) {
           extraTxs.push({
-            id: 'tr_div_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            date, source: 'Trade Republic', recipient: name || 'Trade Republic', purpose: typeRaw.includes('zins') || typeRaw.includes('interest') ? 'Zinsen' : 'Dividende', amount: absAmt, category: 'Sonstige Einnahmen'
+            id: 'tr_inc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            date, source: 'Trade Republic', recipient: name || 'Trade Republic', purpose: /INTEREST|ZINS/.test(`${catRaw} ${typeRaw}`) ? 'Zinsen' : 'Dividende', amount: absAmt, category: 'Sonstige Einnahmen'
           });
         }
       }
 
-      const positions = Object.values(agg).filter(p => Math.abs(p.deltaShares) > 0.00001);
+      const positions = Object.values(agg).filter(p => Math.abs(p.deltaShares) > 0.000001);
       pendingTRPreview = { positions, extraTxs };
 
       document.getElementById('import-preview-box').classList.add('hidden');
@@ -1713,23 +1924,23 @@
 
       document.getElementById('tr-preview-tbody').innerHTML = positions.map(p => {
         const exists = state.portfolio.some(ep => ep.ticker.toLowerCase() === p.ticker.toLowerCase() || ep.name.toLowerCase() === p.name.toLowerCase());
-        const avgBuy = p.totalBuyShares > 0 ? p.totalBuyCost / p.totalBuyShares : p.lastPrice;
+        const avgBuy = p.totalBuyShares > 0 ? (p.totalBuyCost / p.totalBuyShares) : p.lastPrice;
         return `
           <tr>
             <td class="py-2 px-3">
               <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${exists ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
-                ${exists ? 'Aktualisiert' : 'Neu'}
+                ${exists ? 'Aktualisieren' : 'Neu'}
               </span>
             </td>
             <td class="py-2 px-3">
               <div class="font-semibold text-white">${esc(p.name)}</div>
-              <div class="text-[10px] text-slate-400">${esc(p.ticker)}</div>
+              <div class="text-[10px] text-slate-400">${esc(p.ticker)} · ${esc(p.assetClass)}</div>
             </td>
-            <td class="py-2 px-3 text-right font-mono text-slate-200">${p.deltaShares >= 0 ? '+' : ''}${p.deltaShares.toFixed(4)}</td>
+            <td class="py-2 px-3 text-right font-mono text-slate-200">${p.deltaShares >= 0 ? '+' : ''}${p.deltaShares.toFixed(6)}</td>
             <td class="py-2 px-3 text-right text-slate-300">${fmtEUR(avgBuy)}</td>
             <td class="py-2 px-3 text-right font-bold text-emerald-400">${fmtEUR(p.totalBuyCost)}</td>
           </tr>`;
-      }).join('') || `<tr><td colspan="5" class="py-6 text-center text-slate-500">Keine Käufe/Verkäufe in der CSV erkannt.</td></tr>`;
+      }).join('') || `<tr><td colspan="5" class="py-6 text-center text-slate-500">Keine Käufe/Verkäufe (TRADING) in der CSV erkannt.</td></tr>`;
 
       const noteEl = document.getElementById('tr-preview-tx-note');
       if (extraTxs.length) {
@@ -1763,23 +1974,22 @@
 
       for (const p of pendingTRPreview.positions) {
         const existing = state.portfolio.find(ep => ep.ticker.toLowerCase() === p.ticker.toLowerCase() || ep.name.toLowerCase() === p.name.toLowerCase());
-        const avgBuy = p.totalBuyShares > 0 ? p.totalBuyCost / p.totalBuyShares : p.lastPrice;
+        const avgBuy = p.totalBuyShares > 0 ? (p.totalBuyCost / p.totalBuyShares) : p.lastPrice;
         if (existing) {
           const oldCost = existing.shares * existing.buyPrice;
           const newShares = Math.max(0, existing.shares + p.deltaShares);
-          existing.buyPrice = newShares > 0 ? (oldCost + p.totalBuyCost) / (existing.shares + p.totalBuyShares || newShares) : existing.buyPrice;
-          existing.shares = Number(newShares.toFixed(4));
-          if (p.lastPrice > 0) existing.currentPrice = p.lastPrice;
+          const denom = existing.shares + p.totalBuyShares;
+          existing.buyPrice = denom > 0 ? Number(((oldCost + p.totalBuyCost) / denom).toFixed(2)) : existing.buyPrice;
+          existing.shares = Number(newShares.toFixed(6));
+          if (p.lastPrice > 0) existing.currentPrice = Number(p.lastPrice.toFixed(2));
           updated++;
         } else if (p.deltaShares > 0) {
-          const assetClass = /etf|msci|ftse|s&p|stoxx|ishares|vanguard|xtrackers/i.test(p.name) ? 'ETF'
-            : /bitcoin|ethereum|btc|eth|crypto|solana/i.test(p.name) ? 'Krypto' : 'Aktie';
           state.portfolio.push({
             id: 'pf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             name: p.name,
             ticker: p.ticker,
-            assetClass,
-            shares: Number(p.deltaShares.toFixed(4)),
+            assetClass: p.assetClass,
+            shares: Number(p.deltaShares.toFixed(6)),
             buyPrice: Number(avgBuy.toFixed(2)),
             currentPrice: Number((p.lastPrice || avgBuy).toFixed(2)),
             sparplan: 0
@@ -1860,7 +2070,6 @@
           </div>`;
       }).join('') : `<div class="text-center py-8 text-slate-500 text-sm">Noch keine Positionen vorhanden.</div>`;
 
-      // Chart Mode Buttons
       const isPos = state.pfChartMode !== 'class';
       document.getElementById('pf-chart-btn-pos').className = `px-2.5 py-1 rounded-md ${isPos ? 'font-semibold bg-slate-800 text-white' : 'font-medium text-slate-400'}`;
       document.getElementById('pf-chart-btn-cls').className = `px-2.5 py-1 rounded-md ${!isPos ? 'font-semibold bg-slate-800 text-white' : 'font-medium text-slate-400'}`;
@@ -2004,7 +2213,6 @@
           </div>`;
       }).join('');
 
-      // Allocation Donut
       const posItems = nw.items.filter(i => i.type !== 'debt' && i.value > 0);
       const palette = ['#6366F1', '#34D399', '#FBBF24', '#38BDF8', '#FB7185', '#A78BFA'];
       if (chartNwPie) chartNwPie.destroy();
@@ -2023,7 +2231,6 @@
         }
       });
 
-      // Line Chart
       if (chartNwLine) chartNwLine.destroy();
       chartNwLine = new Chart(document.getElementById('chart-nw-line'), {
         type: 'line',
